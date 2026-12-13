@@ -2,60 +2,137 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>รายการข้าว - chalong</title>
 <style>
+  /* ===== เพิ่มใหม่: ตัวแปรสีและขนาด (ทุกคู่สีพื้น/ตัวอักษรตรวจความเปรียบต่างแล้ว) ===== */
+  :root{
+    --bg1:#ecf5e4; --bg2:#f7f3e3;
+    --ink:#1f2d1a; --ink-soft:#3f6212; --muted:#4b5563;
+    --g900:#14532d; --g800:#166534; --g700:#15803d; --g300:#86efac; --g200:#bbf7d0; --g100:#dcfce7; --g50:#f3faf0;
+    --card:#ffffff; --line:#dcfce7; --field-bd:#8fb08a; --field-bg:#fcfffa;
+    --on-dark:#ffffff; --on-dark-soft:#dcfce7; --gold:#fcd34d;
+    --btn:#15803d; --btn-save:#15803d; --btn-edit:#b45309; --btn-del:#b91c1c; --btn-grey:#4b5563;
+    --on-btn:#ffffff;
+    --plan-bg:#ecfccb; --plan-bd:#65a30d; --plan-ink:#365314;
+    --err-bg:#fee2e2; --err-bd:#dc2626; --err-ink:#7f1d1d; --danger:#b91c1c;
+    --radius:14px; --tap:44px;
+    --shadow:0 2px 10px rgba(20,83,45,.15); --shadow-lg:0 8px 24px rgba(20,83,45,.22);
+  }
   *{box-sizing:border-box}
-  body{margin:0;padding:12px;font-family:system-ui,-apple-system,"Sarabun","Noto Sans Thai",sans-serif;background:linear-gradient(180deg,#ecf5e4 0%,#f7f3e3 100%);background-attachment:fixed;color:#1f2d1a}
-  h1{font-size:1.4rem;margin:0 0 10px;color:#14532d;display:flex;align-items:center;gap:8px}
-  h1::before{content:"🌾";font-size:1.5rem}
+  html{overflow-x:hidden;-webkit-text-size-adjust:100%}
+  body{margin:0;padding:12px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));padding-bottom:max(12px,env(safe-area-inset-bottom));
+    font-family:system-ui,-apple-system,"Sarabun","Noto Sans Thai",sans-serif;
+    background:radial-gradient(circle at 10% 0%,rgba(252,211,77,.25),transparent 40%),linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%);
+    background-attachment:fixed;color:var(--ink);max-width:100vw;overflow-x:hidden}
+  .page{max-width:1200px;margin:0 auto;min-width:0}
+
+  /* ===== เพิ่มใหม่: หัวเว็บ โลโก้ และชื่อแอป ===== */
+  .brand{display:flex;align-items:center;gap:14px;padding:12px 16px;margin-bottom:14px;border-radius:var(--radius);
+    background:
+      radial-gradient(circle at 92% 20%,rgba(252,211,77,.35),transparent 35%),
+      repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 10px,transparent 10px 20px),
+      linear-gradient(135deg,var(--g900),var(--g700));
+    color:var(--on-dark);box-shadow:var(--shadow-lg);border-bottom:4px solid var(--gold);min-width:0}
+  .logo{height:auto;max-height:64px;width:auto;max-width:40vw;object-fit:contain;background:#fff;border-radius:12px;padding:4px;flex:0 0 auto;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  .brand-text{min-width:0}
+  .brand-name{font-size:1.7rem;font-weight:800;letter-spacing:.04em;line-height:1.1;color:var(--on-dark);text-shadow:0 1px 3px rgba(0,0,0,.35)}
+  h1{font-size:1rem;font-weight:500;margin:4px 0 0;color:var(--on-dark-soft);overflow-wrap:anywhere}
+  h1::before{content:"🌾 "}
+
   .bar{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
-  button{padding:8px 14px;font-size:1rem;border:0;border-radius:8px;background:#15803d;color:#fff;cursor:pointer;transition:filter .15s}
-  button:hover{filter:brightness(1.1)}
-  #status,#sCount{font-size:.9rem;color:#3f6212}
-  #errorPanel,#sErr{display:none;background:#fee2e2;border:1px solid #dc2626;color:#7f1d1d;padding:10px 12px;border-radius:8px;margin-bottom:10px;white-space:pre-wrap;word-break:break-word;font-size:.9rem}
+  button{min-height:var(--tap);min-width:var(--tap);padding:8px 16px;font-size:1rem;border:0;border-radius:10px;background:var(--btn);color:var(--on-btn);cursor:pointer;
+    transition:transform .12s,filter .15s,box-shadow .15s;box-shadow:0 2px 4px rgba(0,0,0,.18);touch-action:manipulation}
+  button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  button:active{transform:translateY(0)}
+  button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  #status,#sCount{font-size:.95rem;color:var(--ink-soft);font-weight:500;overflow-wrap:anywhere}
+  #errorPanel,#sErr{display:none;background:var(--err-bg);border:1px solid var(--err-bd);color:var(--err-ink);padding:10px 12px;border-radius:10px;margin-bottom:10px;white-space:pre-wrap;word-break:break-word;font-size:.9rem}
   #errorPanel b,#sErr b{display:block;margin-bottom:4px}
-  .wrap{width:100%;background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(20,83,45,.15);overflow:hidden;border:1px solid #bbf7d0}
-  table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:clamp(11px,1.6vw,15px)}
-  th,td{padding:8px 6px;border-bottom:1px solid #dcfce7;text-align:left;word-wrap:break-word;overflow-wrap:anywhere;vertical-align:top}
-  th{background:linear-gradient(180deg,#166534,#14532d);color:#fff;font-weight:600}
-  tr:nth-child(even) td{background:#f3faf0}
+
+  .wrap{width:100%;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--g200)}
+  table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:clamp(12px,1.7vw,15px)}
+  th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;word-wrap:break-word;overflow-wrap:anywhere;vertical-align:top;color:var(--ink)}
+  th{background:linear-gradient(180deg,var(--g800),var(--g900));color:var(--on-dark);font-weight:600;border-bottom:3px solid var(--gold)}
+  tr:nth-child(even) td{background:var(--g50)}
+  tbody tr:hover td{background:#e8f7df}
   td.num{text-align:right}
-  .empty{padding:20px;text-align:center;color:#6b7280}
+  .empty{padding:20px;text-align:center;color:var(--muted)}
+
   /* ===== เพิ่มใหม่: สไตล์ฟอร์ม ===== */
-  #addForm,#searchBox{background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(20,83,45,.15);border:1px solid #bbf7d0;border-top:4px solid #16a34a;padding:12px;margin-bottom:10px}
-  #addForm h2,#searchBox h2{font-size:1.1rem;margin:0 0 10px;color:#14532d}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-  .field label{display:block;font-size:.85rem;margin-bottom:3px;color:#365314}
-  .field input{width:100%;padding:8px;font-size:1rem;border:1px solid #a7c4a0;border-radius:6px;background:#fcfffa}
-  .field input:focus{outline:2px solid #86efac;border-color:#16a34a}
-  .field input.invalid{border-color:#dc2626}
-  .field .msg{color:#dc2626;font-size:.8rem;min-height:1em;margin-top:2px}
-  #saveBtn{margin-top:10px;background:#16a34a}
+  #addForm,#searchBox{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--g200);border-top:5px solid var(--g700);padding:14px;margin-bottom:12px}
+  #addForm h2,#searchBox h2{font-size:1.15rem;margin:0 0 10px;color:var(--g900)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}
+  .field{min-width:0}
+  .field label{display:block;font-size:.9rem;margin-bottom:3px;color:var(--ink-soft);font-weight:600}
+  .field input{width:100%;max-width:100%;min-width:0;min-height:var(--tap);padding:8px 10px;font-size:1rem;border:1px solid var(--field-bd);border-radius:10px;background:var(--field-bg);color:var(--ink)}
+  .field input:focus{border-color:var(--g700)}
+  .field input.invalid{border-color:var(--danger)}
+  .field .msg{color:var(--danger);font-size:.85rem;min-height:1em;margin-top:2px}
+  #saveBtn{margin-top:10px;background:var(--btn-save)}
   #saveBtn:disabled{opacity:.6;cursor:default}
+
   /* ===== เพิ่มใหม่: สไตล์ปุ่มในแถวและหน้าต่างแก้ไข ===== */
   td.act{white-space:normal}
-  td.act button{padding:4px 8px;font-size:.85em;margin:0 3px 3px 0}
-  .b-edit{background:#d97706}
-  .b-status{background:#16a34a}
-  .b-del{background:#dc2626}
-  dialog{border:0;border-radius:12px;padding:14px;width:min(560px,94vw);box-shadow:0 4px 20px rgba(0,0,0,.3)}
-  dialog::backdrop{background:rgba(0,0,0,.4)}
-  dialog h2{font-size:1.1rem;margin:0 0 10px;color:#14532d}
-  .dlgbtn{display:flex;gap:8px;margin-top:10px}
-  .b-cancel{background:#6b7280}
+  td.act button{padding:6px 10px;font-size:.9em;margin:0 4px 4px 0}
+  .b-edit{background:var(--btn-edit)}
+  .b-status{background:var(--btn-save)}
+  .b-del{background:var(--btn-del)}
+  dialog{border:0;border-radius:var(--radius);padding:16px;width:min(560px,94vw);max-height:92vh;overflow:auto;box-shadow:var(--shadow-lg);color:var(--ink);background:var(--card)}
+  dialog::backdrop{background:rgba(10,40,20,.55)}
+  dialog h2{font-size:1.15rem;margin:0 0 10px;color:var(--g900)}
+  .dlgbtn{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .b-cancel{background:var(--btn-grey)}
+
   /* ===== เพิ่มใหม่: แท็บ ค้นหา และคิวสี ===== */
-  .tabs{display:flex;gap:6px;margin-bottom:12px;border-bottom:2px solid #86efac}
-  .tab{background:#dcfce7;color:#14532d;border-radius:8px 8px 0 0;padding:8px 18px}
-  .tab.active{background:#15803d;color:#fff}
-  .plan{margin-top:4px;padding:3px 5px;background:#ecfccb;border-left:3px solid #65a30d;font-size:.85em;color:#365314;border-radius:4px}
-  .plan div{white-space:nowrap}
-  .b-clear{background:#6b7280}
-  #sCount.none{color:#b91c1c;font-weight:600}
+  .tabs{display:flex;gap:6px;margin-bottom:12px;border-bottom:3px solid var(--g300)}
+  .tab{background:var(--g100);color:var(--g900);border-radius:12px 12px 0 0;padding:8px 22px;box-shadow:none;font-weight:600}
+  .tab.active{background:var(--g700);color:var(--on-dark)}
+  .plan{margin-top:4px;padding:4px 6px;background:var(--plan-bg);border-left:3px solid var(--plan-bd);font-size:.88em;color:var(--plan-ink);border-radius:6px}
+  .b-clear{background:var(--btn-grey)}
+  #sCount.none{color:var(--danger);font-weight:700}
+
+  @media (prefers-reduced-motion:no-preference){
+    .brand,#addForm,#searchBox,.wrap{animation:rise .45s ease both}
+    @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  }
+  @media (prefers-reduced-motion:reduce){button{transition:none}}
+
+  /* ===== เพิ่มใหม่: จอแคบ (<= 700px) เปลี่ยนตารางเป็นการ์ด ไม่มีการเลื่อนซ้ายขวา ===== */
+  @media (max-width:700px){
+    body{padding:8px}
+    .brand{padding:10px 12px;gap:10px}
+    .brand-name{font-size:1.4rem}
+    h1{font-size:.9rem}
+    .tab{flex:1;padding:8px 6px}
+    .wrap{background:transparent;box-shadow:none;border:0;overflow:visible}
+    table,tbody{display:block;width:100%}
+    thead,colgroup{display:none}
+    tr{display:block;background:var(--card);border:1px solid var(--g200);border-left:5px solid var(--g700);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:12px;padding:6px 12px}
+    td,tr:nth-child(even) td,tbody tr:hover td{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:space-between;align-items:flex-start;background:transparent;border-bottom:1px dashed var(--g200);padding:9px 0;font-size:1rem}
+    td[data-label]::before{content:attr(data-label);flex:0 0 38%;max-width:45%;font-weight:600;color:var(--ink-soft)}
+    td .v{flex:1 1 0;min-width:0;text-align:right}
+    td.num{text-align:right}
+    td[data-label="ชื่อลูกค้า"] .v{font-weight:700;font-size:1.1em;color:var(--g900)}
+    td .plan{flex:1 1 100%}
+    td.act{border-bottom:0;padding-top:10px;gap:8px;justify-content:stretch}
+    td.act button{flex:1 1 30%;margin:0;font-size:1rem}
+    td.empty{display:block;text-align:center;border:0}
+    .dlgbtn button{flex:1}
+  }
 </style>
 </head>
 <body>
-<h1>รายการข้าว (ตาราง chalong)</h1>
+<div class="page">
+
+<!-- ===== เพิ่มใหม่: หัวเว็บ โลโก้ + ชื่อแอป ===== -->
+<header class="brand">
+  <img id="logo" class="logo" src="logo.png" alt="">
+  <div class="brand-text">
+    <div class="brand-name">chalong</div>
+    <h1>รายการข้าว (ตาราง chalong)</h1>
+  </div>
+</header>
 
 <div class="tabs">
   <button type="button" class="tab active" id="tabBtnMain">รายการ</button>
@@ -120,6 +197,8 @@
   </div>
 </div>
 
+</div>
+
 <!-- ===== เพิ่มใหม่: หน้าต่างแก้ไข ===== -->
 <dialog id="editDlg">
   <form id="editForm" novalidate>
@@ -160,6 +239,12 @@ const tbody = document.getElementById("tbody");
 const errorPanel = document.getElementById("errorPanel");
 const statusEl = document.getElementById("status");
 let lastRows = [];
+
+/* ===== เพิ่มใหม่: ซ่อนโลโก้ถ้าโหลดภาพไม่ได้ ===== */
+const logoEl = document.getElementById("logo");
+function hideLogo(){ logoEl.style.display = "none"; }
+logoEl.addEventListener("error", hideLogo);
+if(logoEl.complete && logoEl.naturalWidth === 0) hideLogo();
 
 /* ===== เพิ่มใหม่: คำนวณคิวสี (คำนวณในหน้าเว็บ ไม่บันทึกลงฐานข้อมูล) ===== */
 let planMap = new Map();
@@ -221,7 +306,11 @@ function planNode(r){
 }
 function fillCell(td, c, r){
   const v = r[c];
-  td.textContent = (v === null || v === undefined) ? "" : String(v);
+  td.dataset.label = c;                       // ใช้เป็นหัวข้อในโหมดการ์ด
+  const s = document.createElement("span");
+  s.className = "v";
+  s.textContent = (v === null || v === undefined) ? "" : String(v);
+  td.appendChild(s);
   if(c === "จำนวนข้าว") td.className = "num";
   if(c === "สถานะการสี"){
     const p = planNode(r);
