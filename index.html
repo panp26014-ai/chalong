@@ -2,115 +2,122 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>รายการข้าว - chalong</title>
 <style>
-  /* ===== เพิ่มใหม่: ตัวแปรสี/ขนาด ===== */
+  /* ===== เพิ่มใหม่: ตัวแปรสีทั้งหมดอยู่ที่นี่ ===== */
   :root{
-    --bg1:#ecf5e4; --bg2:#f7f3e3;
-    --g900:#14532d; --g800:#166534; --g700:#15803d; --g600:#16a34a;
+    --ink:#1b2a16; --ink-soft:#3b5230; --cream:#faf6e6; --paper:#ffffff;
+    --g950:#0b2e17; --g900:#0f3d1f; --g800:#14532d; --g700:#15803d; --g600:#16a34a;
     --g300:#86efac; --g200:#bbf7d0; --g100:#dcfce7; --g50:#f3faf0;
-    --ink:#1f2d1a; --ink2:#3f6212; --card:#ffffff;
-    --danger:#dc2626; --amber:#b45309; --gray:#6b7280; --lime:#ecfccb;
-    --gold:#facc15;
-    --btn-h:44px; --radius:14px;
-    --shadow:0 4px 14px rgba(20,83,45,.16);
+    --gold:#d4a017; --gold-soft:#fef9c3;
+    --danger:#b91c1c; --danger-bg:#fee2e2; --amber:#b45309; --gray:#4b5563;
+    --shadow:0 4px 16px rgba(15,61,31,.15); --radius:16px;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
-  html,body{max-width:100%;overflow-x:hidden}
-  body{margin:0;padding:12px;font-family:system-ui,-apple-system,"Sarabun","Noto Sans Thai",sans-serif;
-    background:
-      radial-gradient(circle at 15% 10%,rgba(134,239,172,.35),transparent 40%),
-      radial-gradient(circle at 90% 90%,rgba(250,204,21,.18),transparent 40%),
-      linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%);
-    background-attachment:fixed;color:var(--ink)}
-  /* ===== เพิ่มใหม่: หัวเว็บ + โลโก้ ===== */
-  .hero{display:flex;align-items:center;gap:14px;padding:12px 16px;margin:0 0 14px;border-radius:var(--radius);
-    background:linear-gradient(135deg,var(--g900) 0%,var(--g700) 60%,#4d7c0f 100%);
-    box-shadow:var(--shadow);border-bottom:4px solid var(--gold);position:relative;overflow:hidden}
-  .hero::after{content:"🌾";position:absolute;right:12px;bottom:-14px;font-size:5rem;opacity:.15;pointer-events:none}
-  #logo{max-height:64px;height:auto;width:auto;max-width:40vw;object-fit:contain;background:#fff;padding:4px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-  .hero .titles{min-width:0}
-  h1{font-size:clamp(1.5rem,5vw,2.2rem);line-height:1.1;margin:0;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.35);letter-spacing:.5px}
-  .hero .sub{color:var(--g100);font-size:.95rem;margin-top:2px}
+  body{margin:0 auto;max-width:1200px;overflow-x:hidden;
+    padding:12px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));padding-bottom:max(12px,env(safe-area-inset-bottom));
+    font-family:system-ui,-apple-system,"Sarabun","Noto Sans Thai",sans-serif;color:var(--ink);
+    background-color:var(--cream);
+    background-image:radial-gradient(rgba(21,128,61,.08) 1.5px,transparent 1.5px),linear-gradient(180deg,#ecf5e4 0%,#faf6e6 100%);
+    background-size:22px 22px,100% 100%;background-attachment:fixed}
+  /* ===== เพิ่มใหม่: หัวเว็บ โลโก้ ชื่อแอป ===== */
+  .hero{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:20px;margin-bottom:14px;color:#fff;
+    background:radial-gradient(circle at 12% 20%,rgba(250,204,21,.28),transparent 42%),linear-gradient(135deg,var(--g900),var(--g700));
+    box-shadow:0 8px 24px rgba(15,61,31,.35);border-bottom:4px solid var(--gold)}
+  .logo-chip{display:flex;background:#fff;border-radius:14px;padding:4px;box-shadow:0 2px 8px rgba(0,0,0,.25);flex:0 0 auto}
+  .logo{display:block;max-height:56px;max-width:30vw;width:auto;height:auto;object-fit:contain}
+  .brand-name{font-size:clamp(1.6rem,5vw,2.4rem);font-weight:800;letter-spacing:.5px;line-height:1.1;text-shadow:0 2px 4px rgba(0,0,0,.35)}
+  .brand-sub{font-size:1rem;margin:2px 0 0;font-weight:500;color:var(--gold-soft)}
   .bar{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
-  button{min-height:var(--btn-h);padding:8px 16px;font-size:1rem;border:0;border-radius:10px;background:var(--g700);color:#fff;cursor:pointer;transition:filter .15s,transform .1s;touch-action:manipulation}
-  button:hover{filter:brightness(1.1)}
-  button:active{transform:scale(.97)}
-  #status,#sCount{font-size:.95rem;color:var(--ink2);font-weight:500}
-  #errorPanel,#sErr{display:none;background:#fee2e2;border:1px solid var(--danger);color:#7f1d1d;padding:10px 12px;border-radius:10px;margin-bottom:10px;white-space:pre-wrap;word-break:break-word;font-size:.9rem}
+  button{min-height:44px;padding:8px 16px;font-size:1rem;font-family:inherit;border:0;border-radius:12px;color:#fff;cursor:pointer;
+    background:linear-gradient(180deg,var(--g600),var(--g700));box-shadow:0 2px 6px rgba(15,61,31,.3);transition:filter .15s,transform .1s}
+  button:hover{filter:brightness(1.08)}
+  button:active{transform:translateY(1px)}
+  #status,#sCount{font-size:.95rem;color:var(--ink-soft);font-weight:500}
+  #errorPanel,#sErr{display:none;background:var(--danger-bg);border:1px solid #dc2626;color:#7f1d1d;padding:10px 12px;border-radius:12px;margin-bottom:10px;white-space:pre-wrap;word-break:break-word;font-size:.9rem}
   #errorPanel b,#sErr b{display:block;margin-bottom:4px}
-  .wrap{width:100%;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--g200)}
-  table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:clamp(12px,1.6vw,15px)}
+  .wrap{width:100%;background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--g200)}
+  table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:clamp(12px,1.7vw,15px)}
   th,td{padding:10px 6px;border-bottom:1px solid var(--g100);text-align:left;word-wrap:break-word;overflow-wrap:anywhere;vertical-align:top;color:var(--ink)}
   th{background:linear-gradient(180deg,var(--g800),var(--g900));color:#fff;font-weight:600}
-  tbody tr:nth-child(even) td{background:var(--g50)}
-  tbody tr:hover td{background:var(--lime)}
-  td.num{text-align:right}
+  tbody tr{animation:fadeUp .35s ease both}
+  tbody tr:hover td{background:var(--g100)}
+  tr:nth-child(even) td{background:var(--g50)}
+  tr:nth-child(even):hover td{background:var(--g100)}
+  td.num{text-align:right;font-weight:600}
   .empty{padding:20px;text-align:center;color:var(--gray)}
+  .cv{min-width:0}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){tbody tr{animation:none}button{transition:none}}
+  /* ===== เพิ่มใหม่: ป้ายสถานะ ===== */
+  .badge{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:600;font-size:.95em;border:1px solid transparent}
+  .badge.done{background:#dcfce7;color:#14532d;border-color:#86efac}
+  .badge.wait{background:#fef3c7;color:#78350f;border-color:#fcd34d}
+  .badge.prog{background:#dbeafe;color:#1e3a8a;border-color:#93c5fd}
+  .badge.other{background:#f3f4f6;color:#1f2937;border-color:#d1d5db}
   /* ===== เพิ่มใหม่: สไตล์ฟอร์ม ===== */
-  #addForm,#searchBox{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--g200);border-top:5px solid var(--g600);padding:14px;margin-bottom:12px}
-  #addForm h2,#searchBox h2{font-size:1.15rem;margin:0 0 10px;color:var(--g900)}
+  #addForm,#searchBox{background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--g200);border-top:5px solid var(--g600);padding:14px;margin-bottom:12px}
+  #addForm h2,#searchBox h2{font-size:1.15rem;margin:0 0 10px;color:var(--g800)}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}
-  .field label{display:block;font-size:.9rem;margin-bottom:3px;color:var(--ink2);font-weight:600}
-  .field input{width:100%;min-height:var(--btn-h);padding:8px 10px;font-size:1rem;border:1px solid #8fae86;border-radius:8px;background:#fcfffa;color:var(--ink)}
-  .field input:focus{outline:3px solid var(--g300);border-color:var(--g600)}
-  .field input.invalid{border-color:var(--danger)}
+  .field{min-width:0}
+  .field label{display:block;font-size:.9rem;margin-bottom:3px;color:var(--ink-soft);font-weight:600}
+  .field input,.field select{width:100%;min-height:44px;padding:8px;font-size:1rem;font-family:inherit;color:var(--ink);border:1px solid #8fae86;border-radius:10px;background:#fcfffa}
+  .field input:focus,.field select:focus{outline:3px solid var(--g300);border-color:var(--g600)}
+  .field input.invalid,.field select.invalid{border-color:#dc2626;background:#fff7f7}
   .field .msg{color:var(--danger);font-size:.85rem;min-height:1em;margin-top:2px}
-  #saveBtn{margin-top:10px;background:var(--g700)}
+  #saveBtn{margin-top:10px;background:linear-gradient(180deg,#22c55e,var(--g700))}
   #saveBtn:disabled{opacity:.6;cursor:default}
-  /* ===== เพิ่มใหม่: ปุ่มลัด (ป้อนข้อมูลอัตโนมัติ) ===== */
-  .chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
-  .chiplabel{font-size:.9rem;color:var(--ink2);font-weight:600}
-  .chip{min-height:var(--btn-h);padding:6px 14px;background:var(--g100);color:var(--g900);border:1px solid var(--g300);border-radius:999px;font-size:.95rem}
-  .chip:hover{background:var(--g200)}
   /* ===== เพิ่มใหม่: สไตล์ปุ่มในแถวและหน้าต่างแก้ไข ===== */
   td.act{white-space:normal}
-  td.act button{min-height:var(--btn-h);padding:6px 12px;font-size:.9rem;margin:0 4px 4px 0}
+  td.act button{padding:6px 10px;font-size:.9em;margin:0 4px 4px 0;min-width:44px}
   .b-edit{background:var(--amber)}
   .b-status{background:var(--g700)}
   .b-del{background:var(--danger)}
-  dialog{border:0;border-radius:var(--radius);padding:14px;width:min(560px,94vw);max-height:90vh;overflow:auto;box-shadow:0 8px 28px rgba(0,0,0,.35);color:var(--ink)}
-  dialog::backdrop{background:rgba(0,0,0,.45)}
-  dialog h2{font-size:1.15rem;margin:0 0 10px;color:var(--g900)}
+  dialog{border:0;border-radius:var(--radius);padding:14px;width:min(560px,94vw);max-height:92vh;overflow-y:auto;overflow-x:hidden;box-shadow:0 8px 32px rgba(0,0,0,.35);color:var(--ink)}
+  dialog::backdrop{background:rgba(11,46,23,.55)}
+  dialog h2{font-size:1.15rem;margin:0 0 10px;color:var(--g800)}
   .dlgbtn{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
   .b-cancel{background:var(--gray)}
   /* ===== เพิ่มใหม่: แท็บ ค้นหา และคิวสี ===== */
   .tabs{display:flex;gap:6px;margin-bottom:12px;border-bottom:3px solid var(--g300)}
-  .tab{background:var(--g100);color:var(--g900);border-radius:10px 10px 0 0;padding:8px 22px;font-weight:600}
-  .tab.active{background:var(--g700);color:#fff}
-  .plan{margin-top:4px;padding:4px 6px;background:var(--lime);border-left:4px solid #65a30d;font-size:.88em;color:#365314;border-radius:6px}
-  .plan div{white-space:normal}
+  .tab{background:var(--g100);color:var(--g900);border-radius:12px 12px 0 0;padding:8px 22px;box-shadow:none;font-weight:600}
+  .tab.active{background:linear-gradient(180deg,var(--g700),var(--g800));color:#fff;box-shadow:0 -3px 0 var(--gold) inset}
+  .plan{margin-top:4px;padding:4px 6px;background:#ecfccb;border-left:4px solid #4d7c0f;font-size:.88em;color:#1a2e05;border-radius:6px;text-align:left}
   .b-clear{background:var(--gray)}
-  #sCount.none{color:#b91c1c;font-weight:700}
-  /* ===== เพิ่มใหม่: แสดงเป็นการ์ดเมื่อจอแคบกว่า 700px ===== */
-  @media (max-width:700px){
-    body{padding:8px}
-    .hero{padding:10px 12px;gap:10px}
-    colgroup,thead{display:none}
-    .wrap{background:transparent;border:0;box-shadow:none;overflow:visible}
+  #sCount.none{color:var(--danger);font-weight:700}
+
+  /* ===== เพิ่มใหม่: จอแคบกว่า 700px เปลี่ยนตารางเป็นการ์ด ===== */
+  @media (max-width:699px){
+    .wrap{background:transparent;box-shadow:none;border:0;overflow:visible}
     table,tbody,tr,td{display:block;width:100%}
-    tbody tr{background:var(--card);border:1px solid var(--g200);border-left:5px solid var(--g600);border-radius:var(--radius);box-shadow:var(--shadow);margin:0 0 12px;padding:6px 10px}
-    tbody tr:nth-child(even) td,tbody tr:hover td{background:transparent}
-    td{display:grid;grid-template-columns:36% 1fr;gap:8px;border-bottom:1px dashed var(--g200);padding:8px 2px}
-    td::before{content:attr(data-label);font-weight:700;color:var(--g800)}
-    td.num{text-align:left}
-    td.act{display:flex;flex-wrap:wrap;gap:8px;border-bottom:0}
-    td.act::before{content:none}
-    td.act button{flex:1 1 90px;margin:0}
-    td.empty{display:block;background:var(--card);border-radius:var(--radius)}
-    td.empty::before{content:none}
-    .tab{flex:1}
+    colgroup{display:none}
+    thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+    table{font-size:1rem}
+    tbody tr,tr:nth-child(even){background:var(--paper);margin:0 0 12px;padding:6px 14px;border:1px solid var(--g200);border-left:6px solid var(--g600);border-radius:var(--radius);box-shadow:var(--shadow)}
+    tbody tr:hover td,tr:nth-child(even) td,tr:nth-child(even):hover td{background:transparent}
+    td{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:9px 0;border-bottom:1px dashed var(--g200);text-align:right}
+    td::before{content:attr(data-label);flex:0 0 38%;text-align:left;font-weight:700;color:var(--g800)}
+    td:not([data-label])::before{content:none}
+    td.num{text-align:right}
+    td.empty{display:block;text-align:center;background:var(--paper);border-radius:var(--radius);border:0}
+    td.act{display:flex;flex-wrap:wrap;gap:8px;border-bottom:0;padding-top:12px}
+    td.act button{flex:1 1 30%;min-height:48px;margin:0}
+    .cv{flex:1;text-align:right}
+    .plan{text-align:left}
+    .hero{padding:12px 14px}
   }
 </style>
 </head>
 <body>
+
+<!-- ===== เพิ่มใหม่: หัวเว็บ โลโก้ + ชื่อแอป ===== -->
 <header class="hero">
-  <img id="logo" src="E0645B73-E286-49D0-8BD1-E842952B2713.jpeg" alt="โลโก้ chalong" onerror="this.style.display='none'">
-  <div class="titles">
-    <h1>chalong</h1>
-    <div class="sub">รายการข้าว • โรงสี</div>
+  <span class="logo-chip"><img class="logo" src="logo.png" alt="โลโก้ chalong" onerror="this.parentElement.style.display='none'"></span>
+  <div>
+    <div class="brand-name">chalong</div>
+    <h1 class="brand-sub">รายการข้าว</h1>
   </div>
 </header>
 
@@ -125,11 +132,7 @@
 <form id="addForm" novalidate>
   <h2>เพิ่มรายการใหม่</h2>
   <div class="grid" id="formGrid"></div>
-  <div class="chips"><span class="chiplabel">ชนิดข้าว:</span><span id="typeChips" class="chips" style="margin:0"></span></div>
-  <div class="chips"><span class="chiplabel">จำนวน (กระสอบ):</span><span id="qtyChips" class="chips" style="margin:0"></span></div>
   <button type="submit" id="saveBtn">บันทึก</button>
-  <datalist id="dlType"></datalist>
-  <datalist id="dlName"></datalist>
 </form>
 
 <div class="bar">
@@ -209,18 +212,78 @@ function rowKey(r){
   return null;
 }
 const STATUS_COL = "สถานะการรับ";     // คอลัมน์ที่ปุ่มเปลี่ยนสถานะจะแก้
-const STATUS_NEW = "รับแล้ว";         // ค่าใหม่
-const BTN_EDIT = "แก้ไข", BTN_STATUS = "รับแล้ว", BTN_DEL = "ลบ";
+const STATUS_NEW = "มารับแล้ว";       // ค่าใหม่ (ตรงกับตัวเลือกใน dropdown)
+const BTN_EDIT = "แก้ไข", BTN_STATUS = "มารับแล้ว", BTN_DEL = "ลบ";
 // ===== เพิ่มใหม่: ตั้งค่าคิวสีและค้นหา =====
 const DAILY_CAP = 80;                // สีได้วันละ (กระสอบ)
 const DONE_WORDS = ["สีแล้ว","เสร็จ"];
 const SEARCH_TEXT = ["ชื่อลูกค้า","ชนิดข้าว","สถานะการสี","สถานะการรับ"];
 const DATE_COL = "created_at";
-// ===== เพิ่มใหม่: ตั้งค่าป้อนข้อมูลอัตโนมัติ =====
-const DEFAULT_MILL = "ยังไม่สี";
-const DEFAULT_PICK = "ยังไม่รับ";
-const DEFAULT_TYPES = ["ข้าวหอมมะลิ","ข้าวเหนียว","ข้าวเจ้า"];
-const QTY_CHIPS = [10,20,40,80];
+// ===== เพิ่มใหม่: ตัวเลือกแบบเด้งให้เลือก และช่องวันที่ =====
+const RICE_TYPES = ["ข้าวเหนียว","ข้าวเจ้า","ข้าวกล้อง","ข้าวดำ","ข้าวไรซ์เบอร์รี่"];
+const MILL_STATUS = ["รอสี","กำลังสี","สีแล้ว"];
+const PICK_STATUS = ["ยังไม่มารับ","มารับแล้ว"];
+const SELECTS = {
+  "ชนิดข้าว":    {opts: RICE_TYPES,  blank: "— เลือกชนิดข้าว —", def: ""},
+  "สถานะการสี":  {opts: MILL_STATUS, blank: "— ไม่ระบุ —",       def: "รอสี"},
+  "สถานะการรับ": {opts: PICK_STATUS, blank: "— ไม่ระบุ —",       def: "ยังไม่มารับ"}
+};
+const DATE_FIELDS = ["วันที่นำมา","วันที่มารับ"];
+
+function pad2(n){ return String(n).padStart(2,"0"); }
+function todayISO(){
+  const d = new Date();
+  return d.getFullYear() + "-" + pad2(d.getMonth()+1) + "-" + pad2(d.getDate());
+}
+function toISO(s){
+  s = String(s || "").trim();
+  let m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
+  if(m) return m[1] + "-" + m[2] + "-" + m[3];
+  m = /^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/.exec(s);
+  if(m){
+    let y = Number(m[3]); if(y > 2400) y -= 543;
+    return y + "-" + pad2(m[2]) + "-" + pad2(m[1]);
+  }
+  return "";
+}
+function fmtDate(s){
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
+  if(!m) return s;
+  return new Date(Number(m[1]), Number(m[2])-1, Number(m[3]))
+    .toLocaleDateString("th-TH", {day:"numeric", month:"short", year:"numeric"});
+}
+function badgeClass(s){
+  if(/ยังไม่|ไม่|^รอ/.test(s)) return "wait";
+  if(/กำลัง/.test(s)) return "prog";
+  if(/แล้ว|เสร็จ/.test(s)) return "done";
+  return "other";
+}
+function makeControl(c, isAdd){
+  let el;
+  if(SELECTS[c]){
+    const cfg = SELECTS[c];
+    el = document.createElement("select");
+    const o0 = document.createElement("option"); o0.value = ""; o0.textContent = cfg.blank; el.appendChild(o0);
+    cfg.opts.forEach(t=>{
+      const o = document.createElement("option"); o.value = t; o.textContent = t; el.appendChild(o);
+    });
+    if(isAdd && cfg.def){
+      const d = Array.from(el.options).find(o => o.value === cfg.def);
+      if(d){ d.defaultSelected = true; el.value = cfg.def; }
+    }
+  }else{
+    el = document.createElement("input");
+    if(DATE_FIELDS.includes(c)){
+      el.type = "date";
+      if(isAdd && c === "วันที่นำมา"){ el.defaultValue = todayISO(); el.value = todayISO(); }
+    }else{
+      el.type = "text";
+      if(c === "จำนวนข้าว") el.inputMode = "decimal";
+    }
+  }
+  el.name = c;
+  return el;
+}
 
 const tbody = document.getElementById("tbody");
 const errorPanel = document.getElementById("errorPanel");
@@ -274,9 +337,10 @@ function planNode(r){
   const box = document.createElement("div");
   box.className = "plan";
   const head = document.createElement("div");
-  head.textContent = (segs.length === 1 && segs[0].day === 0) ? "สีเสร็จวันนี้" : "คิวสี (วันละ " + DAILY_CAP + " กระสอบ)";
+  const single = segs.length === 1 && segs[0].day === 0;
+  head.textContent = single ? "คิวสีวันนี้ " + fmtQty(segs[0].qty) + " กระสอบ" : "คิวสี (วันละ " + DAILY_CAP + " กระสอบ)";
   box.appendChild(head);
-  if(!(segs.length === 1 && segs[0].day === 0)){
+  if(!single){
     segs.forEach(s=>{
       const l = document.createElement("div");
       l.textContent = (s.day === 0 ? "วันนี้" : fmtDay(s.day)) + " " + fmtQty(s.qty) + " กระสอบ";
@@ -286,17 +350,39 @@ function planNode(r){
   return box;
 }
 function fillCell(td, c, r){
-  td.dataset.label = c;               // ใช้แสดงชื่อหัวข้อในโหมดการ์ด
+  td.setAttribute("data-label", c);
+  const cv = document.createElement("div");
+  cv.className = "cv";
   const v = r[c];
-  const box = document.createElement("div");
-  box.className = "val";
-  box.textContent = (v === null || v === undefined) ? "" : String(v);
-  td.appendChild(box);
-  if(c === "จำนวนข้าว") td.className = "num";
+  const s = (v === null || v === undefined) ? "" : String(v);
+  if(DATE_FIELDS.includes(c)){
+    cv.textContent = fmtDate(s);
+  }else if((c === "สถานะการสี" || c === "สถานะการรับ") && s){
+    const b = document.createElement("span");
+    b.className = "badge " + badgeClass(s);
+    b.textContent = s;
+    cv.appendChild(b);
+  }else{
+    cv.textContent = s;
+  }
   if(c === "สถานะการสี"){
     const p = planNode(r);
-    if(p) box.appendChild(p);
+    if(p) cv.appendChild(p);
   }
+  td.appendChild(cv);
+  if(c === "จำนวนข้าว") td.className = "num";
+}
+/* ===== เพิ่มใหม่: เรียงรายการล่าสุดไว้บนสุด ===== */
+function sortNewestFirst(rows){
+  if(rows.some(r => r[DATE_COL] !== undefined && r[DATE_COL] !== null)){
+    return rows.slice().sort((a,b)=>{
+      const c = String(b[DATE_COL] || "").localeCompare(String(a[DATE_COL] || ""));
+      if(c) return c;
+      return (Number(b.id) || 0) - (Number(a.id) || 0);
+    });
+  }
+  if(rows.length && rows.every(r => typeof r.id === "number")) return rows.slice().sort((a,b)=> b.id - a.id);
+  return rows.slice().reverse();
 }
 
 function showError(title, detail){
@@ -362,9 +448,9 @@ async function load(){
           ? "\n\nคำแนะนำ: ตรวจสอบ Row Level Security (RLS) policy ให้อนุญาต SELECT สำหรับ role anon" : ""));
     }
     if(!Array.isArray(data)) throw new Error("รูปแบบข้อมูลไม่ถูกต้อง:\n" + text.slice(0,300));
+    data = sortNewestFirst(data);
     buildPlan(data);
     render(data);
-    refreshSuggestions(data);
     statusEl.textContent = "ทั้งหมด " + data.length + " รายการ • อัปเดต " + new Date().toLocaleTimeString("th-TH") + planSummary;
   }catch(err){
     render([]);
@@ -383,76 +469,16 @@ COLS.forEach(c=>{
   const d = document.createElement("div"); d.className = "field";
   const l = document.createElement("label");
   l.textContent = c + (REQUIRED.includes(c) ? " *" : "");
-  const i = document.createElement("input");
-  i.type = "text"; i.name = c;
-  if(c === "จำนวนข้าว"){ i.inputMode = "decimal"; }
-  if(c === "ชนิดข้าว"){ i.setAttribute("list","dlType"); }
-  if(c === "ชื่อลูกค้า"){ i.setAttribute("list","dlName"); }
+  const i = makeControl(c, true);
   const m = document.createElement("div"); m.className = "msg";
-  i.addEventListener("input", ()=>{ i.classList.remove("invalid"); m.textContent = ""; });
+  const clearInvalid = ()=>{ i.classList.remove("invalid"); m.textContent = ""; };
+  i.addEventListener("input", clearInvalid);
+  i.addEventListener("change", clearInvalid);
   d.appendChild(l); d.appendChild(i); d.appendChild(m);
   formGrid.appendChild(d);
   inputs[c] = i; msgs[c] = m;
 });
-
-/* ===== เพิ่มใหม่: ป้อนข้อมูลอัตโนมัติ ===== */
-let dateDirty = false;
-let typesList = DEFAULT_TYPES.slice();
-let lastTypeBy = {};
-function pad(n){ return String(n).padStart(2,"0"); }
-function nowStr(){
-  const d = new Date();
-  return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
-}
-function setVal(inp, val){ inp.value = val; inp.dispatchEvent(new Event("input")); }
-function applyDefaults(){
-  inputs["วันที่นำมา"].value = nowStr();
-  inputs["สถานะการสี"].value = DEFAULT_MILL;
-  inputs["สถานะการรับ"].value = DEFAULT_PICK;
-  dateDirty = false;
-}
-inputs["วันที่นำมา"].addEventListener("input", ()=>{ dateDirty = true; });
-inputs["ชื่อลูกค้า"].addEventListener("change", ()=>{
-  const t = lastTypeBy[inputs["ชื่อลูกค้า"].value.trim()];
-  if(t && !inputs["ชนิดข้าว"].value.trim()) setVal(inputs["ชนิดข้าว"], t);
-});
-function buildChips(){
-  const tc = document.getElementById("typeChips");
-  tc.innerHTML = "";
-  typesList.forEach(t=>{
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "chip"; b.textContent = t;
-    b.addEventListener("click", ()=> setVal(inputs["ชนิดข้าว"], t));
-    tc.appendChild(b);
-  });
-}
-(function buildQtyChips(){
-  const qc = document.getElementById("qtyChips");
-  QTY_CHIPS.forEach(q=>{
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "chip"; b.textContent = String(q);
-    b.addEventListener("click", ()=> setVal(inputs["จำนวนข้าว"], String(q)));
-    qc.appendChild(b);
-  });
-})();
-function refreshSuggestions(rows){
-  const typeCount = {}, names = new Set();
-  lastTypeBy = {};
-  rows.forEach(r=>{
-    const t = r["ชนิดข้าว"], n = r["ชื่อลูกค้า"];
-    if(t){ typeCount[t] = (typeCount[t] || 0) + 1; }
-    if(n){ names.add(n); if(t) lastTypeBy[String(n).trim()] = t; }
-  });
-  const fromData = Object.keys(typeCount).sort((a,b)=> typeCount[b] - typeCount[a]);
-  typesList = Array.from(new Set(fromData.concat(DEFAULT_TYPES))).slice(0,6);
-  const dlType = document.getElementById("dlType"), dlName = document.getElementById("dlName");
-  dlType.innerHTML = ""; dlName.innerHTML = "";
-  typesList.forEach(t=>{ const o = document.createElement("option"); o.value = t; dlType.appendChild(o); });
-  names.forEach(n=>{ const o = document.createElement("option"); o.value = n; dlName.appendChild(o); });
-  buildChips();
-}
-applyDefaults();
-buildChips();
+addForm.addEventListener("reset", ()=>{ inputs["วันที่นำมา"].defaultValue = todayISO(); });
 
 function validate(){
   let ok = true;
@@ -460,7 +486,7 @@ function validate(){
   REQUIRED.forEach(c=>{
     if(!inputs[c].value.trim()){
       inputs[c].classList.add("invalid");
-      msgs[c].textContent = "กรุณากรอก" + c;
+      msgs[c].textContent = (SELECTS[c] ? "กรุณาเลือก" : "กรุณากรอก") + c;
       ok = false;
     }
   });
@@ -469,7 +495,6 @@ function validate(){
 
 addForm.addEventListener("submit", async e=>{
   e.preventDefault();
-  if(!dateDirty) inputs["วันที่นำมา"].value = nowStr();
   if(!validate()) return;
   const row = {};
   COLS.forEach(c=>{
@@ -497,7 +522,6 @@ addForm.addEventListener("submit", async e=>{
           ? "\n\nคำแนะนำ: ตรวจสอบ RLS policy ให้อนุญาต INSERT สำหรับ role anon" : ""));
     }
     addForm.reset();
-    applyDefaults();
     await load();
   }catch(err){
     showError("บันทึกไม่สำเร็จ", err.message || String(err));
@@ -534,28 +558,45 @@ const editDlg = document.getElementById("editDlg");
 const editForm = document.getElementById("editForm");
 const editGrid = document.getElementById("editGrid");
 const editSave = document.getElementById("editSave");
-const eInputs = {}, eMsgs = {};
+const eInputs = {}, eMsgs = {}, eKeep = {};
 let editingId = null;
 
 COLS.forEach(c=>{
   const d = document.createElement("div"); d.className = "field";
   const l = document.createElement("label");
   l.textContent = c + (REQUIRED.includes(c) ? " *" : "");
-  const i = document.createElement("input");
-  i.type = "text"; i.name = c;
-  if(c === "จำนวนข้าว"){ i.inputMode = "decimal"; }
+  const i = makeControl(c, false);
   const m = document.createElement("div"); m.className = "msg";
-  i.addEventListener("input", ()=>{ i.classList.remove("invalid"); m.textContent = ""; });
+  const clearInvalid = ()=>{ i.classList.remove("invalid"); m.textContent = ""; };
+  i.addEventListener("input", clearInvalid);
+  i.addEventListener("change", clearInvalid);
   d.appendChild(l); d.appendChild(i); d.appendChild(m);
   editGrid.appendChild(d);
-  eInputs[c] = i; eMsgs[c] = m;
+  eInputs[c] = i; eMsgs[c] = m; eKeep[c] = null;
 });
+
+function setControl(c, v){
+  const el = eInputs[c];
+  const s = (v === null || v === undefined) ? "" : String(v);
+  eKeep[c] = null;
+  if(el.tagName === "SELECT"){
+    if(s && !Array.from(el.options).some(o => o.value === s)){
+      const o = document.createElement("option"); o.value = s; o.textContent = s; el.appendChild(o);
+    }
+    el.value = s;
+  }else if(DATE_FIELDS.includes(c)){
+    const iso = toISO(s);
+    el.value = iso;
+    if(s && !iso) eKeep[c] = s;
+  }else{
+    el.value = s;
+  }
+}
 
 function openEdit(r){
   editingId = rowKey(r);
   COLS.forEach(c=>{
-    const v = r[c];
-    eInputs[c].value = (v === null || v === undefined) ? "" : String(v);
+    setControl(c, r[c]);
     eInputs[c].classList.remove("invalid"); eMsgs[c].textContent = "";
   });
   editDlg.showModal();
@@ -569,7 +610,7 @@ editForm.addEventListener("submit", async e=>{
   REQUIRED.forEach(c=>{
     if(!eInputs[c].value.trim()){
       eInputs[c].classList.add("invalid");
-      eMsgs[c].textContent = "กรุณากรอก" + c;
+      eMsgs[c].textContent = (SELECTS[c] ? "กรุณาเลือก" : "กรุณากรอก") + c;
       ok = false;
     }
   });
@@ -577,7 +618,8 @@ editForm.addEventListener("submit", async e=>{
   const row = {};
   COLS.forEach(c=>{
     const v = eInputs[c].value.trim();
-    row[c] = v === "" ? null : v;
+    if(v === "" && eKeep[c]) row[c] = eKeep[c];
+    else row[c] = v === "" ? null : v;
   });
   editSave.disabled = true;
   clearError();
