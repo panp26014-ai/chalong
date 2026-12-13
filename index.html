@@ -6,26 +6,29 @@
 <title>รายการข้าว - chalong</title>
 <style>
   *{box-sizing:border-box}
-  body{margin:0;padding:12px;font-family:system-ui,-apple-system,"Sarabun","Noto Sans Thai",sans-serif;background:#f4f6f8;color:#222}
-  h1{font-size:1.3rem;margin:0 0 10px}
+  body{margin:0;padding:12px;font-family:system-ui,-apple-system,"Sarabun","Noto Sans Thai",sans-serif;background:linear-gradient(180deg,#ecf5e4 0%,#f7f3e3 100%);background-attachment:fixed;color:#1f2d1a}
+  h1{font-size:1.4rem;margin:0 0 10px;color:#14532d;display:flex;align-items:center;gap:8px}
+  h1::before{content:"🌾";font-size:1.5rem}
   .bar{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
-  button{padding:8px 14px;font-size:1rem;border:0;border-radius:8px;background:#2563eb;color:#fff;cursor:pointer}
-  #status{font-size:.9rem;color:#555}
-  #errorPanel{display:none;background:#fee2e2;border:1px solid #dc2626;color:#7f1d1d;padding:10px 12px;border-radius:8px;margin-bottom:10px;white-space:pre-wrap;word-break:break-word;font-size:.9rem}
-  #errorPanel b{display:block;margin-bottom:4px}
-  .wrap{width:100%;background:#fff;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.1);overflow:hidden}
+  button{padding:8px 14px;font-size:1rem;border:0;border-radius:8px;background:#15803d;color:#fff;cursor:pointer;transition:filter .15s}
+  button:hover{filter:brightness(1.1)}
+  #status,#sCount{font-size:.9rem;color:#3f6212}
+  #errorPanel,#sErr{display:none;background:#fee2e2;border:1px solid #dc2626;color:#7f1d1d;padding:10px 12px;border-radius:8px;margin-bottom:10px;white-space:pre-wrap;word-break:break-word;font-size:.9rem}
+  #errorPanel b,#sErr b{display:block;margin-bottom:4px}
+  .wrap{width:100%;background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(20,83,45,.15);overflow:hidden;border:1px solid #bbf7d0}
   table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:clamp(11px,1.6vw,15px)}
-  th,td{padding:8px 6px;border-bottom:1px solid #e5e7eb;text-align:left;word-wrap:break-word;overflow-wrap:anywhere;vertical-align:top}
-  th{background:#1f2937;color:#fff;font-weight:600}
-  tr:nth-child(even) td{background:#f9fafb}
+  th,td{padding:8px 6px;border-bottom:1px solid #dcfce7;text-align:left;word-wrap:break-word;overflow-wrap:anywhere;vertical-align:top}
+  th{background:linear-gradient(180deg,#166534,#14532d);color:#fff;font-weight:600}
+  tr:nth-child(even) td{background:#f3faf0}
   td.num{text-align:right}
-  .empty{padding:20px;text-align:center;color:#777}
+  .empty{padding:20px;text-align:center;color:#6b7280}
   /* ===== เพิ่มใหม่: สไตล์ฟอร์ม ===== */
-  #addForm{background:#fff;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.1);padding:12px;margin-bottom:10px}
-  #addForm h2{font-size:1.1rem;margin:0 0 10px}
+  #addForm,#searchBox{background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(20,83,45,.15);border:1px solid #bbf7d0;border-top:4px solid #16a34a;padding:12px;margin-bottom:10px}
+  #addForm h2,#searchBox h2{font-size:1.1rem;margin:0 0 10px;color:#14532d}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-  .field label{display:block;font-size:.85rem;margin-bottom:3px}
-  .field input{width:100%;padding:8px;font-size:1rem;border:1px solid #cbd5e1;border-radius:6px}
+  .field label{display:block;font-size:.85rem;margin-bottom:3px;color:#365314}
+  .field input{width:100%;padding:8px;font-size:1rem;border:1px solid #a7c4a0;border-radius:6px;background:#fcfffa}
+  .field input:focus{outline:2px solid #86efac;border-color:#16a34a}
   .field input.invalid{border-color:#dc2626}
   .field .msg{color:#dc2626;font-size:.8rem;min-height:1em;margin-top:2px}
   #saveBtn{margin-top:10px;background:#16a34a}
@@ -33,18 +36,33 @@
   /* ===== เพิ่มใหม่: สไตล์ปุ่มในแถวและหน้าต่างแก้ไข ===== */
   td.act{white-space:normal}
   td.act button{padding:4px 8px;font-size:.85em;margin:0 3px 3px 0}
-  .b-edit{background:#f59e0b}
+  .b-edit{background:#d97706}
   .b-status{background:#16a34a}
   .b-del{background:#dc2626}
-  dialog{border:0;border-radius:10px;padding:14px;width:min(560px,94vw);box-shadow:0 4px 20px rgba(0,0,0,.3)}
+  dialog{border:0;border-radius:12px;padding:14px;width:min(560px,94vw);box-shadow:0 4px 20px rgba(0,0,0,.3)}
   dialog::backdrop{background:rgba(0,0,0,.4)}
-  dialog h2{font-size:1.1rem;margin:0 0 10px}
+  dialog h2{font-size:1.1rem;margin:0 0 10px;color:#14532d}
   .dlgbtn{display:flex;gap:8px;margin-top:10px}
   .b-cancel{background:#6b7280}
+  /* ===== เพิ่มใหม่: แท็บ ค้นหา และคิวสี ===== */
+  .tabs{display:flex;gap:6px;margin-bottom:12px;border-bottom:2px solid #86efac}
+  .tab{background:#dcfce7;color:#14532d;border-radius:8px 8px 0 0;padding:8px 18px}
+  .tab.active{background:#15803d;color:#fff}
+  .plan{margin-top:4px;padding:3px 5px;background:#ecfccb;border-left:3px solid #65a30d;font-size:.85em;color:#365314;border-radius:4px}
+  .plan div{white-space:nowrap}
+  .b-clear{background:#6b7280}
+  #sCount.none{color:#b91c1c;font-weight:600}
 </style>
 </head>
 <body>
 <h1>รายการข้าว (ตาราง chalong)</h1>
+
+<div class="tabs">
+  <button type="button" class="tab active" id="tabBtnMain">รายการ</button>
+  <button type="button" class="tab" id="tabBtnSearch">ค้นหา</button>
+</div>
+
+<div id="tabMain">
 
 <!-- ===== เพิ่มใหม่: ฟอร์มกรอกข้อมูล ===== -->
 <form id="addForm" novalidate>
@@ -52,6 +70,55 @@
   <div class="grid" id="formGrid"></div>
   <button type="submit" id="saveBtn">บันทึก</button>
 </form>
+
+<div class="bar">
+  <button id="reload">โหลดใหม่</button>
+  <span id="status"></span>
+</div>
+<div id="errorPanel" role="alert"></div>
+<div class="wrap">
+  <table>
+    <colgroup>
+      <col style="width:14%"><col style="width:11%"><col style="width:9%">
+      <col style="width:12%"><col style="width:13%"><col style="width:12%"><col style="width:10%"><col style="width:19%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>ชื่อลูกค้า</th><th>ชนิดข้าว</th><th>จำนวนข้าว</th>
+        <th>วันที่นำมา</th><th>สถานะการสี</th><th>วันที่มารับ</th><th>สถานะการรับ</th><th>จัดการ</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+</div>
+
+</div>
+
+<!-- ===== เพิ่มใหม่: แท็บค้นหา ===== -->
+<div id="tabSearch" style="display:none">
+  <div id="searchBox">
+    <h2>ค้นหารายการ</h2>
+    <div class="grid" id="sGrid"></div>
+    <div class="dlgbtn"><button type="button" id="sClear" class="b-clear">ล้างคำค้น</button></div>
+  </div>
+  <div class="bar"><span id="sCount"></span></div>
+  <div id="sErr" role="alert"></div>
+  <div class="wrap">
+    <table>
+      <colgroup>
+        <col style="width:16%"><col style="width:13%"><col style="width:10%">
+        <col style="width:14%"><col style="width:17%"><col style="width:14%"><col style="width:16%">
+      </colgroup>
+      <thead>
+        <tr>
+          <th>ชื่อลูกค้า</th><th>ชนิดข้าว</th><th>จำนวนข้าว</th>
+          <th>วันที่นำมา</th><th>สถานะการสี</th><th>วันที่มารับ</th><th>สถานะการรับ</th>
+        </tr>
+      </thead>
+      <tbody id="sBody"></tbody>
+    </table>
+  </div>
+</div>
 
 <!-- ===== เพิ่มใหม่: หน้าต่างแก้ไข ===== -->
 <dialog id="editDlg">
@@ -65,27 +132,6 @@
   </form>
 </dialog>
 
-<div class="bar">
-  <button id="reload">โหลดใหม่</button>
-  <span id="status"></span>
-</div>
-<div id="errorPanel" role="alert"></div>
-<div class="wrap">
-  <table>
-    <colgroup>
-      <col style="width:14%"><col style="width:11%"><col style="width:9%">
-      <col style="width:12%"><col style="width:11%"><col style="width:12%"><col style="width:12%"><col style="width:19%">
-    </colgroup>
-    <thead>
-      <tr>
-        <th>ชื่อลูกค้า</th><th>ชนิดข้าว</th><th>จำนวนข้าว</th>
-        <th>วันที่นำมา</th><th>สถานะการสี</th><th>วันที่มารับ</th><th>สถานะการรับ</th><th>จัดการ</th>
-      </tr>
-    </thead>
-    <tbody id="tbody"></tbody>
-  </table>
-</div>
-
 <script>
 const SUPABASE_URL = "https://losjgicmjrgaigpjwgdp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_-zicuY9cDecCU40Byrwu4g_RVZF87iZ";
@@ -98,11 +144,82 @@ const ID_COL = "id";                 // คอลัมน์ที่ใช้�
 const STATUS_COL = "สถานะการรับ";     // คอลัมน์ที่ปุ่มเปลี่ยนสถานะจะแก้
 const STATUS_NEW = "รับแล้ว";         // ค่าใหม่
 const BTN_EDIT = "แก้ไข", BTN_STATUS = "รับแล้ว", BTN_DEL = "ลบ";
+// ===== เพิ่มใหม่: ตั้งค่าคิวสีและค้นหา =====
+const DAILY_CAP = 80;                // สีได้วันละ (กระสอบ)
+const DONE_WORDS = ["สีแล้ว","เสร็จ"];
+const SEARCH_TEXT = ["ชื่อลูกค้า","ชนิดข้าว","สถานะการสี","สถานะการรับ"];
+const DATE_COL = "created_at";
 
 const tbody = document.getElementById("tbody");
 const errorPanel = document.getElementById("errorPanel");
 const statusEl = document.getElementById("status");
 let lastRows = [];
+
+/* ===== เพิ่มใหม่: คำนวณคิวสี (คำนวณในหน้าเว็บ ไม่บันทึกลงฐานข้อมูล) ===== */
+let planMap = new Map();
+let planSummary = "";
+function toQty(v){
+  const n = parseFloat(String(v === null || v === undefined ? "" : v).replace(/,/g,""));
+  return isFinite(n) ? n : 0;
+}
+function fmtQty(n){ return String(Math.round(n * 100) / 100); }
+function fmtDay(offset){
+  const d = new Date(); d.setDate(d.getDate() + offset);
+  return d.toLocaleDateString("th-TH", {day:"numeric", month:"short"});
+}
+function isDone(r){
+  const s = String(r["สถานะการสี"] || "");
+  if(s.includes("ไม่")) return false;
+  return DONE_WORDS.some(w => s.includes(w));
+}
+function buildPlan(rows){
+  const map = new Map();
+  const queue = rows.filter(r => !isDone(r) && toQty(r["จำนวนข้าว"]) > 0)
+    .sort((a,b)=> String(a[DATE_COL] || "").localeCompare(String(b[DATE_COL] || "")));
+  let day = 0, used = 0, total = 0;
+  queue.forEach(r=>{
+    let remain = toQty(r["จำนวนข้าว"]);
+    total += remain;
+    const segs = [];
+    while(remain > 1e-9){
+      const take = Math.min(DAILY_CAP - used, remain);
+      segs.push({day, qty: take});
+      used += take; remain -= take;
+      if(used >= DAILY_CAP - 1e-9){ day++; used = 0; }
+    }
+    map.set(r[ID_COL] !== undefined && r[ID_COL] !== null ? r[ID_COL] : r, segs);
+  });
+  planMap = map;
+  planSummary = total > 0
+    ? " • คิวสีค้าง " + fmtQty(total) + " กระสอบ (ประมาณ " + Math.ceil(total / DAILY_CAP) + " วัน)"
+    : "";
+}
+function planNode(r){
+  const segs = planMap.get(r[ID_COL] !== undefined && r[ID_COL] !== null ? r[ID_COL] : r);
+  if(!segs) return null;
+  const box = document.createElement("div");
+  box.className = "plan";
+  const head = document.createElement("div");
+  head.textContent = (segs.length === 1 && segs[0].day === 0) ? "สีเสร็จวันนี้" : "คิวสี (วันละ " + DAILY_CAP + " กระสอบ)";
+  box.appendChild(head);
+  if(!(segs.length === 1 && segs[0].day === 0)){
+    segs.forEach(s=>{
+      const l = document.createElement("div");
+      l.textContent = (s.day === 0 ? "วันนี้" : fmtDay(s.day)) + " " + fmtQty(s.qty) + " กระสอบ";
+      box.appendChild(l);
+    });
+  }
+  return box;
+}
+function fillCell(td, c, r){
+  const v = r[c];
+  td.textContent = (v === null || v === undefined) ? "" : String(v);
+  if(c === "จำนวนข้าว") td.className = "num";
+  if(c === "สถานะการสี"){
+    const p = planNode(r);
+    if(p) td.appendChild(p);
+  }
+}
 
 function showError(title, detail){
   errorPanel.style.display = "block";
@@ -127,9 +244,7 @@ function render(rows){
     const tr = document.createElement("tr");
     COLS.forEach(c=>{
       const td = document.createElement("td");
-      const v = r[c];
-      td.textContent = (v === null || v === undefined) ? "" : String(v);
-      if(c === "จำนวนข้าว") td.className = "num";
+      fillCell(td, c, r);
       tr.appendChild(td);
     });
     const ta = document.createElement("td");
@@ -169,8 +284,9 @@ async function load(){
           ? "\n\nคำแนะนำ: ตรวจสอบ Row Level Security (RLS) policy ให้อนุญาต SELECT สำหรับ role anon" : ""));
     }
     if(!Array.isArray(data)) throw new Error("รูปแบบข้อมูลไม่ถูกต้อง:\n" + text.slice(0,300));
+    buildPlan(data);
     render(data);
-    statusEl.textContent = "ทั้งหมด " + data.length + " รายการ • อัปเดต " + new Date().toLocaleTimeString("th-TH");
+    statusEl.textContent = "ทั้งหมด " + data.length + " รายการ • อัปเดต " + new Date().toLocaleTimeString("th-TH") + planSummary;
   }catch(err){
     render([]);
     statusEl.textContent = "โหลดไม่สำเร็จ";
@@ -358,6 +474,118 @@ tbody.addEventListener("click", async e=>{
     showError(act === "del" ? "ลบไม่สำเร็จ" : "เปลี่ยนสถานะไม่สำเร็จ", err.message || String(err));
   }
 });
+
+/* ===== เพิ่มใหม่: แท็บ และค้นหา ===== */
+const tabMain = document.getElementById("tabMain");
+const tabSearch = document.getElementById("tabSearch");
+const tabBtnMain = document.getElementById("tabBtnMain");
+const tabBtnSearch = document.getElementById("tabBtnSearch");
+function showTab(name){
+  const isSearch = name === "search";
+  tabMain.style.display = isSearch ? "none" : "";
+  tabSearch.style.display = isSearch ? "" : "none";
+  tabBtnMain.classList.toggle("active", !isSearch);
+  tabBtnSearch.classList.toggle("active", isSearch);
+  if(isSearch) runSearch();
+}
+tabBtnMain.addEventListener("click", ()=> showTab("main"));
+tabBtnSearch.addEventListener("click", ()=> showTab("search"));
+
+const sGrid = document.getElementById("sGrid");
+const sBody = document.getElementById("sBody");
+const sCount = document.getElementById("sCount");
+const sErr = document.getElementById("sErr");
+const sInputs = {};
+let sTimer = null, sCtl = null, sSeq = 0;
+
+function addSearchField(key, label, type){
+  const d = document.createElement("div"); d.className = "field";
+  const l = document.createElement("label"); l.textContent = label;
+  const i = document.createElement("input"); i.type = type;
+  const fire = ()=>{ clearTimeout(sTimer); sTimer = setTimeout(runSearch, 300); };
+  i.addEventListener("input", fire);
+  if(type === "date") i.addEventListener("change", fire);
+  d.appendChild(l); d.appendChild(i);
+  sGrid.appendChild(d);
+  sInputs[key] = i;
+}
+SEARCH_TEXT.forEach(c => addSearchField(c, c, "text"));
+addSearchField("from", "วันที่จาก", "date");
+addSearchField("to", "วันที่ถึง", "date");
+
+document.getElementById("sClear").addEventListener("click", ()=>{
+  Object.values(sInputs).forEach(i => i.value = "");
+  clearTimeout(sTimer);
+  runSearch();
+});
+
+function renderSearch(rows){
+  sBody.innerHTML = "";
+  if(!rows.length){
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = COLS.length; td.className = "empty"; td.textContent = "ไม่พบข้อมูลที่ตรงกับเงื่อนไขการค้นหา";
+    tr.appendChild(td); sBody.appendChild(tr); return;
+  }
+  rows.forEach(r=>{
+    const tr = document.createElement("tr");
+    COLS.forEach(c=>{
+      const td = document.createElement("td");
+      fillCell(td, c, r);
+      tr.appendChild(td);
+    });
+    sBody.appendChild(tr);
+  });
+}
+
+async function runSearch(){
+  if(sCtl) sCtl.abort();
+  sCtl = new AbortController();
+  const my = ++sSeq;
+  sErr.style.display = "none"; sErr.textContent = "";
+  sCount.className = "";
+  sCount.textContent = "กำลังค้นหา...";
+  const params = new URLSearchParams();
+  params.set("select", "*");
+  SEARCH_TEXT.forEach(c=>{
+    const v = sInputs[c].value.trim().replace(/[*%]/g, "");
+    if(v) params.append(c, "ilike.*" + v + "*");
+  });
+  const from = sInputs.from.value, to = sInputs.to.value;
+  if(from) params.append(DATE_COL, "gte." + from + "T00:00:00+07:00");
+  if(to) params.append(DATE_COL, "lte." + to + "T23:59:59.999+07:00");
+  params.set("order", DATE_COL + ".desc");
+  try{
+    const res = await fetch(SUPABASE_URL + "/rest/v1/" + TABLE + "?" + params.toString(), {
+      signal: sCtl.signal,
+      headers: {
+        "apikey": SUPABASE_KEY,
+        "Authorization": "Bearer " + SUPABASE_KEY,
+        "Accept": "application/json"
+      }
+    });
+    const text = await res.text();
+    if(my !== sSeq) return;
+    let data = null; try{ data = JSON.parse(text); }catch(_){}
+    if(!res.ok){
+      const msg = data && data.message ? [data.message, data.details, data.hint].filter(Boolean).join("\n") : text;
+      throw new Error("HTTP " + res.status + " " + res.statusText + "\n" + msg);
+    }
+    if(!Array.isArray(data)) throw new Error("รูปแบบข้อมูลไม่ถูกต้อง:\n" + text.slice(0,300));
+    renderSearch(data);
+    if(data.length){ sCount.textContent = "พบ " + data.length + " รายการ"; }
+    else{ sCount.textContent = "ไม่พบข้อมูล"; sCount.className = "none"; }
+  }catch(err){
+    if(err.name === "AbortError" || my !== sSeq) return;
+    renderSearch([]);
+    sCount.textContent = "ค้นหาไม่สำเร็จ";
+    sErr.style.display = "block";
+    sErr.innerHTML = "";
+    const b = document.createElement("b"); b.textContent = "เกิดข้อผิดพลาด";
+    sErr.appendChild(b);
+    sErr.appendChild(document.createTextNode(err.message || String(err)));
+  }
+}
 
 window.addEventListener("error", e => showError("JavaScript error", e.message));
 window.addEventListener("unhandledrejection", e => showError("Promise error", String(e.reason)));
