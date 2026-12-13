@@ -20,10 +20,28 @@
   tr:nth-child(even) td{background:#f9fafb}
   td.num{text-align:right}
   .empty{padding:20px;text-align:center;color:#777}
+  /* ===== เพิ่มใหม่: สไตล์ฟอร์ม ===== */
+  #addForm{background:#fff;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.1);padding:12px;margin-bottom:10px}
+  #addForm h2{font-size:1.1rem;margin:0 0 10px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .field label{display:block;font-size:.85rem;margin-bottom:3px}
+  .field input{width:100%;padding:8px;font-size:1rem;border:1px solid #cbd5e1;border-radius:6px}
+  .field input.invalid{border-color:#dc2626}
+  .field .msg{color:#dc2626;font-size:.8rem;min-height:1em;margin-top:2px}
+  #saveBtn{margin-top:10px;background:#16a34a}
+  #saveBtn:disabled{opacity:.6;cursor:default}
 </style>
 </head>
 <body>
 <h1>รายการข้าว (ตาราง chalong)</h1>
+
+<!-- ===== เพิ่มใหม่: ฟอร์มกรอกข้อมูล ===== -->
+<form id="addForm" novalidate>
+  <h2>เพิ่มรายการใหม่</h2>
+  <div class="grid" id="formGrid"></div>
+  <button type="submit" id="saveBtn">บันทึก</button>
+</form>
+
 <div class="bar">
   <button id="reload">โหลดใหม่</button>
   <span id="status"></span>
@@ -50,6 +68,8 @@ const SUPABASE_URL = "https://losjgicmjrgaigpjwgdp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_-zicuY9cDecCU40Byrwu4g_RVZF87iZ";
 const TABLE = "chalong";
 const COLS = ["ชื่อลูกค้า","ชนิดข้าว","จำนวนข้าว","วันที่นำมา","สถานะการสี","วันที่มารับ","สถานะการรับ"];
+// ===== เพิ่มใหม่: ช่องที่ห้ามว่าง =====
+const REQUIRED = ["ชื่อลูกค้า","ชนิดข้าว","จำนวนข้าว"];
 
 const tbody = document.getElementById("tbody");
 const errorPanel = document.getElementById("errorPanel");
@@ -118,6 +138,77 @@ async function load(){
     showError("เกิดข้อผิดพลาด", err.message || String(err));
   }
 }
+
+/* ===== เพิ่มใหม่: ฟอร์มและการบันทึก ===== */
+const formGrid = document.getElementById("formGrid");
+const addForm = document.getElementById("addForm");
+const saveBtn = document.getElementById("saveBtn");
+const inputs = {}, msgs = {};
+
+COLS.forEach(c=>{
+  const d = document.createElement("div"); d.className = "field";
+  const l = document.createElement("label");
+  l.textContent = c + (REQUIRED.includes(c) ? " *" : "");
+  const i = document.createElement("input");
+  i.type = "text"; i.name = c;
+  if(c === "จำนวนข้าว"){ i.inputMode = "decimal"; }
+  const m = document.createElement("div"); m.className = "msg";
+  i.addEventListener("input", ()=>{ i.classList.remove("invalid"); m.textContent = ""; });
+  d.appendChild(l); d.appendChild(i); d.appendChild(m);
+  formGrid.appendChild(d);
+  inputs[c] = i; msgs[c] = m;
+});
+
+function validate(){
+  let ok = true;
+  COLS.forEach(c=>{ inputs[c].classList.remove("invalid"); msgs[c].textContent = ""; });
+  REQUIRED.forEach(c=>{
+    if(!inputs[c].value.trim()){
+      inputs[c].classList.add("invalid");
+      msgs[c].textContent = "กรุณากรอก" + c;
+      ok = false;
+    }
+  });
+  return ok;
+}
+
+addForm.addEventListener("submit", async e=>{
+  e.preventDefault();
+  if(!validate()) return;
+  const row = {};
+  COLS.forEach(c=>{
+    const v = inputs[c].value.trim();
+    if(v !== "") row[c] = v;
+  });
+  saveBtn.disabled = true;
+  saveBtn.textContent = "กำลังบันทึก...";
+  clearError();
+  try{
+    const res = await fetch(SUPABASE_URL + "/rest/v1/" + TABLE, {
+      method: "POST",
+      headers: {
+        "apikey": SUPABASE_KEY,
+        "Authorization": "Bearer " + SUPABASE_KEY,
+        "Content-Type": "application/json",
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify(row)
+    });
+    if(!res.ok){
+      const text = await res.text();
+      throw new Error("HTTP " + res.status + " " + res.statusText + "\n" + text +
+        (res.status === 401 || res.status === 403
+          ? "\n\nคำแนะนำ: ตรวจสอบ RLS policy ให้อนุญาต INSERT สำหรับ role anon" : ""));
+    }
+    addForm.reset();
+    await load();
+  }catch(err){
+    showError("บันทึกไม่สำเร็จ", err.message || String(err));
+  }finally{
+    saveBtn.disabled = false;
+    saveBtn.textContent = "บันทึก";
+  }
+});
 
 window.addEventListener("error", e => showError("JavaScript error", e.message));
 window.addEventListener("unhandledrejection", e => showError("Promise error", String(e.reason)));
