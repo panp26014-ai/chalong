@@ -30,6 +30,17 @@
   .field .msg{color:#dc2626;font-size:.8rem;min-height:1em;margin-top:2px}
   #saveBtn{margin-top:10px;background:#16a34a}
   #saveBtn:disabled{opacity:.6;cursor:default}
+  /* ===== เพิ่มใหม่: สไตล์ปุ่มในแถวและหน้าต่างแก้ไข ===== */
+  td.act{white-space:normal}
+  td.act button{padding:4px 8px;font-size:.85em;margin:0 3px 3px 0}
+  .b-edit{background:#f59e0b}
+  .b-status{background:#16a34a}
+  .b-del{background:#dc2626}
+  dialog{border:0;border-radius:10px;padding:14px;width:min(560px,94vw);box-shadow:0 4px 20px rgba(0,0,0,.3)}
+  dialog::backdrop{background:rgba(0,0,0,.4)}
+  dialog h2{font-size:1.1rem;margin:0 0 10px}
+  .dlgbtn{display:flex;gap:8px;margin-top:10px}
+  .b-cancel{background:#6b7280}
 </style>
 </head>
 <body>
@@ -42,6 +53,18 @@
   <button type="submit" id="saveBtn">บันทึก</button>
 </form>
 
+<!-- ===== เพิ่มใหม่: หน้าต่างแก้ไข ===== -->
+<dialog id="editDlg">
+  <form id="editForm" novalidate>
+    <h2>แก้ไขรายการ</h2>
+    <div class="grid" id="editGrid"></div>
+    <div class="dlgbtn">
+      <button type="submit" id="editSave" class="b-status">บันทึกการแก้ไข</button>
+      <button type="button" id="editCancel" class="b-cancel">ยกเลิก</button>
+    </div>
+  </form>
+</dialog>
+
 <div class="bar">
   <button id="reload">โหลดใหม่</button>
   <span id="status"></span>
@@ -50,13 +73,13 @@
 <div class="wrap">
   <table>
     <colgroup>
-      <col style="width:17%"><col style="width:14%"><col style="width:11%">
-      <col style="width:14%"><col style="width:13%"><col style="width:14%"><col style="width:17%">
+      <col style="width:14%"><col style="width:11%"><col style="width:9%">
+      <col style="width:12%"><col style="width:11%"><col style="width:12%"><col style="width:12%"><col style="width:19%">
     </colgroup>
     <thead>
       <tr>
         <th>ชื่อลูกค้า</th><th>ชนิดข้าว</th><th>จำนวนข้าว</th>
-        <th>วันที่นำมา</th><th>สถานะการสี</th><th>วันที่มารับ</th><th>สถานะการรับ</th>
+        <th>วันที่นำมา</th><th>สถานะการสี</th><th>วันที่มารับ</th><th>สถานะการรับ</th><th>จัดการ</th>
       </tr>
     </thead>
     <tbody id="tbody"></tbody>
@@ -70,10 +93,16 @@ const TABLE = "chalong";
 const COLS = ["ชื่อลูกค้า","ชนิดข้าว","จำนวนข้าว","วันที่นำมา","สถานะการสี","วันที่มารับ","สถานะการรับ"];
 // ===== เพิ่มใหม่: ช่องที่ห้ามว่าง =====
 const REQUIRED = ["ชื่อลูกค้า","ชนิดข้าว","จำนวนข้าว"];
+// ===== เพิ่มใหม่: ตั้งค่าปุ่มในแถว =====
+const ID_COL = "id";                 // คอลัมน์ที่ใช้ระบุแถว
+const STATUS_COL = "สถานะการรับ";     // คอลัมน์ที่ปุ่มเปลี่ยนสถานะจะแก้
+const STATUS_NEW = "รับแล้ว";         // ค่าใหม่
+const BTN_EDIT = "แก้ไข", BTN_STATUS = "รับแล้ว", BTN_DEL = "ลบ";
 
 const tbody = document.getElementById("tbody");
 const errorPanel = document.getElementById("errorPanel");
 const statusEl = document.getElementById("status");
+let lastRows = [];
 
 function showError(title, detail){
   errorPanel.style.display = "block";
@@ -86,14 +115,15 @@ function showError(title, detail){
 function clearError(){ errorPanel.style.display = "none"; errorPanel.textContent = ""; }
 
 function render(rows){
+  lastRows = rows;
   tbody.innerHTML = "";
   if(!rows.length){
     const tr = document.createElement("tr");
     const td = document.createElement("td");
-    td.colSpan = COLS.length; td.className = "empty"; td.textContent = "ไม่มีข้อมูล";
+    td.colSpan = COLS.length + 1; td.className = "empty"; td.textContent = "ไม่มีข้อมูล";
     tr.appendChild(td); tbody.appendChild(tr); return;
   }
-  for(const r of rows){
+  rows.forEach((r, idx)=>{
     const tr = document.createElement("tr");
     COLS.forEach(c=>{
       const td = document.createElement("td");
@@ -102,8 +132,17 @@ function render(rows){
       if(c === "จำนวนข้าว") td.className = "num";
       tr.appendChild(td);
     });
+    const ta = document.createElement("td");
+    ta.className = "act";
+    [["edit",BTN_EDIT,"b-edit"],["status",BTN_STATUS,"b-status"],["del",BTN_DEL,"b-del"]].forEach(([a,t,cls])=>{
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = t; b.className = cls;
+      b.dataset.act = a; b.dataset.idx = idx;
+      ta.appendChild(b);
+    });
+    tr.appendChild(ta);
     tbody.appendChild(tr);
-  }
+  });
 }
 
 async function load(){
@@ -207,6 +246,116 @@ addForm.addEventListener("submit", async e=>{
   }finally{
     saveBtn.disabled = false;
     saveBtn.textContent = "บันทึก";
+  }
+});
+
+/* ===== เพิ่มใหม่: แก้ไข / เปลี่ยนสถานะ / ลบ ===== */
+async function modifyRow(method, id, body){
+  if(id === undefined || id === null) throw new Error("ไม่พบคอลัมน์ \"" + ID_COL + "\" ในข้อมูล จึงระบุแถวไม่ได้ (ปรับค่า ID_COL ให้ตรงกับตาราง)");
+  const url = SUPABASE_URL + "/rest/v1/" + TABLE + "?" + encodeURIComponent(ID_COL) + "=eq." + encodeURIComponent(id);
+  const headers = {
+    "apikey": SUPABASE_KEY,
+    "Authorization": "Bearer " + SUPABASE_KEY,
+    "Prefer": "return=representation"
+  };
+  if(body) headers["Content-Type"] = "application/json";
+  const res = await fetch(url, { method, headers, body: body ? JSON.stringify(body) : undefined });
+  const text = await res.text();
+  if(!res.ok){
+    throw new Error("HTTP " + res.status + " " + res.statusText + "\n" + text +
+      (res.status === 401 || res.status === 403
+        ? "\n\nคำแนะนำ: ตรวจสอบ RLS policy ให้อนุญาต " + (method === "DELETE" ? "DELETE" : "UPDATE") + " สำหรับ role anon" : ""));
+  }
+  let d = null; try{ d = JSON.parse(text); }catch(_){}
+  if(Array.isArray(d) && d.length === 0){
+    throw new Error("ไม่มีแถวถูกเปลี่ยนแปลง (อาจไม่มีสิทธิ์ตาม RLS policy หรือไม่พบแถวนี้)");
+  }
+}
+
+const editDlg = document.getElementById("editDlg");
+const editForm = document.getElementById("editForm");
+const editGrid = document.getElementById("editGrid");
+const editSave = document.getElementById("editSave");
+const eInputs = {}, eMsgs = {};
+let editingId = null;
+
+COLS.forEach(c=>{
+  const d = document.createElement("div"); d.className = "field";
+  const l = document.createElement("label");
+  l.textContent = c + (REQUIRED.includes(c) ? " *" : "");
+  const i = document.createElement("input");
+  i.type = "text"; i.name = c;
+  if(c === "จำนวนข้าว"){ i.inputMode = "decimal"; }
+  const m = document.createElement("div"); m.className = "msg";
+  i.addEventListener("input", ()=>{ i.classList.remove("invalid"); m.textContent = ""; });
+  d.appendChild(l); d.appendChild(i); d.appendChild(m);
+  editGrid.appendChild(d);
+  eInputs[c] = i; eMsgs[c] = m;
+});
+
+function openEdit(r){
+  editingId = r[ID_COL];
+  COLS.forEach(c=>{
+    const v = r[c];
+    eInputs[c].value = (v === null || v === undefined) ? "" : String(v);
+    eInputs[c].classList.remove("invalid"); eMsgs[c].textContent = "";
+  });
+  editDlg.showModal();
+}
+
+document.getElementById("editCancel").addEventListener("click", ()=> editDlg.close());
+
+editForm.addEventListener("submit", async e=>{
+  e.preventDefault();
+  let ok = true;
+  REQUIRED.forEach(c=>{
+    if(!eInputs[c].value.trim()){
+      eInputs[c].classList.add("invalid");
+      eMsgs[c].textContent = "กรุณากรอก" + c;
+      ok = false;
+    }
+  });
+  if(!ok) return;
+  const row = {};
+  COLS.forEach(c=>{
+    const v = eInputs[c].value.trim();
+    row[c] = v === "" ? null : v;
+  });
+  editSave.disabled = true;
+  clearError();
+  try{
+    await modifyRow("PATCH", editingId, row);
+    editDlg.close();
+    await load();
+  }catch(err){
+    editDlg.close();
+    showError("แก้ไขไม่สำเร็จ", err.message || String(err));
+  }finally{
+    editSave.disabled = false;
+  }
+});
+
+tbody.addEventListener("click", async e=>{
+  const btn = e.target.closest("button[data-act]");
+  if(!btn) return;
+  const r = lastRows[Number(btn.dataset.idx)];
+  if(!r) return;
+  const act = btn.dataset.act;
+  if(act === "edit"){ openEdit(r); return; }
+  clearError();
+  try{
+    if(act === "status"){
+      btn.disabled = true;
+      await modifyRow("PATCH", r[ID_COL], { [STATUS_COL]: STATUS_NEW });
+    }else if(act === "del"){
+      if(!confirm("ต้องการลบรายการของ \"" + (r["ชื่อลูกค้า"] || "") + "\" ใช่หรือไม่?")) return;
+      btn.disabled = true;
+      await modifyRow("DELETE", r[ID_COL]);
+    }
+    await load();
+  }catch(err){
+    btn.disabled = false;
+    showError(act === "del" ? "ลบไม่สำเร็จ" : "เปลี่ยนสถานะไม่สำเร็จ", err.message || String(err));
   }
 });
 
