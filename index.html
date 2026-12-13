@@ -140,7 +140,13 @@ const COLS = ["ชื่อลูกค้า","ชนิดข้าว","จ�
 // ===== เพิ่มใหม่: ช่องที่ห้ามว่าง =====
 const REQUIRED = ["ชื่อลูกค้า","ชนิดข้าว","จำนวนข้าว"];
 // ===== เพิ่มใหม่: ตั้งค่าปุ่มในแถว =====
-const ID_COL = "id";                 // คอลัมน์ที่ใช้ระบุแถว
+const ID_CANDIDATES = ["id","ID","Id","uuid","created_at"]; // คอลัมน์ที่ลองใช้ระบุแถว (เรียงตามลำดับ)
+function rowKey(r){
+  for(const c of ID_CANDIDATES){
+    if(r[c] !== undefined && r[c] !== null) return {col: c, val: r[c]};
+  }
+  return null;
+}
 const STATUS_COL = "สถานะการรับ";     // คอลัมน์ที่ปุ่มเปลี่ยนสถานะจะแก้
 const STATUS_NEW = "รับแล้ว";         // ค่าใหม่
 const BTN_EDIT = "แก้ไข", BTN_STATUS = "รับแล้ว", BTN_DEL = "ลบ";
@@ -187,7 +193,8 @@ function buildPlan(rows){
       used += take; remain -= take;
       if(used >= DAILY_CAP - 1e-9){ day++; used = 0; }
     }
-    map.set(r[ID_COL] !== undefined && r[ID_COL] !== null ? r[ID_COL] : r, segs);
+    const k = rowKey(r);
+    map.set(k ? k.col + ":" + k.val : r, segs);
   });
   planMap = map;
   planSummary = total > 0
@@ -195,7 +202,8 @@ function buildPlan(rows){
     : "";
 }
 function planNode(r){
-  const segs = planMap.get(r[ID_COL] !== undefined && r[ID_COL] !== null ? r[ID_COL] : r);
+  const k = rowKey(r);
+  const segs = planMap.get(k ? k.col + ":" + k.val : r);
   if(!segs) return null;
   const box = document.createElement("div");
   box.className = "plan";
@@ -366,9 +374,9 @@ addForm.addEventListener("submit", async e=>{
 });
 
 /* ===== เพิ่มใหม่: แก้ไข / เปลี่ยนสถานะ / ลบ ===== */
-async function modifyRow(method, id, body){
-  if(id === undefined || id === null) throw new Error("ไม่พบคอลัมน์ \"" + ID_COL + "\" ในข้อมูล จึงระบุแถวไม่ได้ (ปรับค่า ID_COL ให้ตรงกับตาราง)");
-  const url = SUPABASE_URL + "/rest/v1/" + TABLE + "?" + encodeURIComponent(ID_COL) + "=eq." + encodeURIComponent(id);
+async function modifyRow(method, key, body){
+  if(!key) throw new Error("ไม่พบคอลัมน์ที่ใช้ระบุแถว (ลอง " + ID_CANDIDATES.join(", ") + ") ควรเพิ่มคอลัมน์ id ในตาราง");
+  const url = SUPABASE_URL + "/rest/v1/" + TABLE + "?" + encodeURIComponent(key.col) + "=eq." + encodeURIComponent(key.val);
   const headers = {
     "apikey": SUPABASE_KEY,
     "Authorization": "Bearer " + SUPABASE_KEY,
@@ -410,7 +418,7 @@ COLS.forEach(c=>{
 });
 
 function openEdit(r){
-  editingId = r[ID_COL];
+  editingId = rowKey(r);
   COLS.forEach(c=>{
     const v = r[c];
     eInputs[c].value = (v === null || v === undefined) ? "" : String(v);
@@ -462,11 +470,11 @@ tbody.addEventListener("click", async e=>{
   try{
     if(act === "status"){
       btn.disabled = true;
-      await modifyRow("PATCH", r[ID_COL], { [STATUS_COL]: STATUS_NEW });
+      await modifyRow("PATCH", rowKey(r), { [STATUS_COL]: STATUS_NEW });
     }else if(act === "del"){
       if(!confirm("ต้องการลบรายการของ \"" + (r["ชื่อลูกค้า"] || "") + "\" ใช่หรือไม่?")) return;
       btn.disabled = true;
-      await modifyRow("DELETE", r[ID_COL]);
+      await modifyRow("DELETE", rowKey(r));
     }
     await load();
   }catch(err){
