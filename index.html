@@ -2,135 +2,115 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>รายการข้าว - chalong</title>
 <style>
-  /* ===== เพิ่มใหม่: ตัวแปรสีและขนาด (ทุกคู่สีพื้น/ตัวอักษรตรวจความเปรียบต่างแล้ว) ===== */
+  /* ===== เพิ่มใหม่: ตัวแปรสี/ขนาด ===== */
   :root{
     --bg1:#ecf5e4; --bg2:#f7f3e3;
-    --ink:#1f2d1a; --ink-soft:#3f6212; --muted:#4b5563;
-    --g900:#14532d; --g800:#166534; --g700:#15803d; --g300:#86efac; --g200:#bbf7d0; --g100:#dcfce7; --g50:#f3faf0;
-    --card:#ffffff; --line:#dcfce7; --field-bd:#8fb08a; --field-bg:#fcfffa;
-    --on-dark:#ffffff; --on-dark-soft:#dcfce7; --gold:#fcd34d;
-    --btn:#15803d; --btn-save:#15803d; --btn-edit:#b45309; --btn-del:#b91c1c; --btn-grey:#4b5563;
-    --on-btn:#ffffff;
-    --plan-bg:#ecfccb; --plan-bd:#65a30d; --plan-ink:#365314;
-    --err-bg:#fee2e2; --err-bd:#dc2626; --err-ink:#7f1d1d; --danger:#b91c1c;
-    --radius:14px; --tap:44px;
-    --shadow:0 2px 10px rgba(20,83,45,.15); --shadow-lg:0 8px 24px rgba(20,83,45,.22);
+    --g900:#14532d; --g800:#166534; --g700:#15803d; --g600:#16a34a;
+    --g300:#86efac; --g200:#bbf7d0; --g100:#dcfce7; --g50:#f3faf0;
+    --ink:#1f2d1a; --ink2:#3f6212; --card:#ffffff;
+    --danger:#dc2626; --amber:#b45309; --gray:#6b7280; --lime:#ecfccb;
+    --gold:#facc15;
+    --btn-h:44px; --radius:14px;
+    --shadow:0 4px 14px rgba(20,83,45,.16);
   }
   *{box-sizing:border-box}
-  html{overflow-x:hidden;-webkit-text-size-adjust:100%}
-  body{margin:0;padding:12px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));padding-bottom:max(12px,env(safe-area-inset-bottom));
-    font-family:system-ui,-apple-system,"Sarabun","Noto Sans Thai",sans-serif;
-    background:radial-gradient(circle at 10% 0%,rgba(252,211,77,.25),transparent 40%),linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%);
-    background-attachment:fixed;color:var(--ink);max-width:100vw;overflow-x:hidden}
-  .page{max-width:1200px;margin:0 auto;min-width:0}
-
-  /* ===== เพิ่มใหม่: หัวเว็บ โลโก้ และชื่อแอป ===== */
-  .brand{display:flex;align-items:center;gap:14px;padding:12px 16px;margin-bottom:14px;border-radius:var(--radius);
+  html{-webkit-text-size-adjust:100%}
+  html,body{max-width:100%;overflow-x:hidden}
+  body{margin:0;padding:12px;font-family:system-ui,-apple-system,"Sarabun","Noto Sans Thai",sans-serif;
     background:
-      radial-gradient(circle at 92% 20%,rgba(252,211,77,.35),transparent 35%),
-      repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 10px,transparent 10px 20px),
-      linear-gradient(135deg,var(--g900),var(--g700));
-    color:var(--on-dark);box-shadow:var(--shadow-lg);border-bottom:4px solid var(--gold);min-width:0}
-  .logo{height:auto;max-height:64px;width:auto;max-width:40vw;object-fit:contain;background:#fff;border-radius:12px;padding:4px;flex:0 0 auto;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-  .brand-text{min-width:0}
-  .brand-name{font-size:1.7rem;font-weight:800;letter-spacing:.04em;line-height:1.1;color:var(--on-dark);text-shadow:0 1px 3px rgba(0,0,0,.35)}
-  h1{font-size:1rem;font-weight:500;margin:4px 0 0;color:var(--on-dark-soft);overflow-wrap:anywhere}
-  h1::before{content:"🌾 "}
-
+      radial-gradient(circle at 15% 10%,rgba(134,239,172,.35),transparent 40%),
+      radial-gradient(circle at 90% 90%,rgba(250,204,21,.18),transparent 40%),
+      linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%);
+    background-attachment:fixed;color:var(--ink)}
+  /* ===== เพิ่มใหม่: หัวเว็บ + โลโก้ ===== */
+  .hero{display:flex;align-items:center;gap:14px;padding:12px 16px;margin:0 0 14px;border-radius:var(--radius);
+    background:linear-gradient(135deg,var(--g900) 0%,var(--g700) 60%,#4d7c0f 100%);
+    box-shadow:var(--shadow);border-bottom:4px solid var(--gold);position:relative;overflow:hidden}
+  .hero::after{content:"🌾";position:absolute;right:12px;bottom:-14px;font-size:5rem;opacity:.15;pointer-events:none}
+  #logo{max-height:64px;height:auto;width:auto;max-width:40vw;object-fit:contain;background:#fff;padding:4px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  .hero .titles{min-width:0}
+  h1{font-size:clamp(1.5rem,5vw,2.2rem);line-height:1.1;margin:0;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.35);letter-spacing:.5px}
+  .hero .sub{color:var(--g100);font-size:.95rem;margin-top:2px}
   .bar{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
-  button{min-height:var(--tap);min-width:var(--tap);padding:8px 16px;font-size:1rem;border:0;border-radius:10px;background:var(--btn);color:var(--on-btn);cursor:pointer;
-    transition:transform .12s,filter .15s,box-shadow .15s;box-shadow:0 2px 4px rgba(0,0,0,.18);touch-action:manipulation}
-  button:hover{filter:brightness(1.08);transform:translateY(-1px)}
-  button:active{transform:translateY(0)}
-  button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-  #status,#sCount{font-size:.95rem;color:var(--ink-soft);font-weight:500;overflow-wrap:anywhere}
-  #errorPanel,#sErr{display:none;background:var(--err-bg);border:1px solid var(--err-bd);color:var(--err-ink);padding:10px 12px;border-radius:10px;margin-bottom:10px;white-space:pre-wrap;word-break:break-word;font-size:.9rem}
+  button{min-height:var(--btn-h);padding:8px 16px;font-size:1rem;border:0;border-radius:10px;background:var(--g700);color:#fff;cursor:pointer;transition:filter .15s,transform .1s;touch-action:manipulation}
+  button:hover{filter:brightness(1.1)}
+  button:active{transform:scale(.97)}
+  #status,#sCount{font-size:.95rem;color:var(--ink2);font-weight:500}
+  #errorPanel,#sErr{display:none;background:#fee2e2;border:1px solid var(--danger);color:#7f1d1d;padding:10px 12px;border-radius:10px;margin-bottom:10px;white-space:pre-wrap;word-break:break-word;font-size:.9rem}
   #errorPanel b,#sErr b{display:block;margin-bottom:4px}
-
   .wrap{width:100%;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--g200)}
-  table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:clamp(12px,1.7vw,15px)}
-  th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;word-wrap:break-word;overflow-wrap:anywhere;vertical-align:top;color:var(--ink)}
-  th{background:linear-gradient(180deg,var(--g800),var(--g900));color:var(--on-dark);font-weight:600;border-bottom:3px solid var(--gold)}
-  tr:nth-child(even) td{background:var(--g50)}
-  tbody tr:hover td{background:#e8f7df}
+  table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:clamp(12px,1.6vw,15px)}
+  th,td{padding:10px 6px;border-bottom:1px solid var(--g100);text-align:left;word-wrap:break-word;overflow-wrap:anywhere;vertical-align:top;color:var(--ink)}
+  th{background:linear-gradient(180deg,var(--g800),var(--g900));color:#fff;font-weight:600}
+  tbody tr:nth-child(even) td{background:var(--g50)}
+  tbody tr:hover td{background:var(--lime)}
   td.num{text-align:right}
-  .empty{padding:20px;text-align:center;color:var(--muted)}
-
+  .empty{padding:20px;text-align:center;color:var(--gray)}
   /* ===== เพิ่มใหม่: สไตล์ฟอร์ม ===== */
-  #addForm,#searchBox{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--g200);border-top:5px solid var(--g700);padding:14px;margin-bottom:12px}
+  #addForm,#searchBox{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--g200);border-top:5px solid var(--g600);padding:14px;margin-bottom:12px}
   #addForm h2,#searchBox h2{font-size:1.15rem;margin:0 0 10px;color:var(--g900)}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}
-  .field{min-width:0}
-  .field label{display:block;font-size:.9rem;margin-bottom:3px;color:var(--ink-soft);font-weight:600}
-  .field input{width:100%;max-width:100%;min-width:0;min-height:var(--tap);padding:8px 10px;font-size:1rem;border:1px solid var(--field-bd);border-radius:10px;background:var(--field-bg);color:var(--ink)}
-  .field input:focus{border-color:var(--g700)}
+  .field label{display:block;font-size:.9rem;margin-bottom:3px;color:var(--ink2);font-weight:600}
+  .field input{width:100%;min-height:var(--btn-h);padding:8px 10px;font-size:1rem;border:1px solid #8fae86;border-radius:8px;background:#fcfffa;color:var(--ink)}
+  .field input:focus{outline:3px solid var(--g300);border-color:var(--g600)}
   .field input.invalid{border-color:var(--danger)}
   .field .msg{color:var(--danger);font-size:.85rem;min-height:1em;margin-top:2px}
-  #saveBtn{margin-top:10px;background:var(--btn-save)}
+  #saveBtn{margin-top:10px;background:var(--g700)}
   #saveBtn:disabled{opacity:.6;cursor:default}
-
+  /* ===== เพิ่มใหม่: ปุ่มลัด (ป้อนข้อมูลอัตโนมัติ) ===== */
+  .chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+  .chiplabel{font-size:.9rem;color:var(--ink2);font-weight:600}
+  .chip{min-height:var(--btn-h);padding:6px 14px;background:var(--g100);color:var(--g900);border:1px solid var(--g300);border-radius:999px;font-size:.95rem}
+  .chip:hover{background:var(--g200)}
   /* ===== เพิ่มใหม่: สไตล์ปุ่มในแถวและหน้าต่างแก้ไข ===== */
   td.act{white-space:normal}
-  td.act button{padding:6px 10px;font-size:.9em;margin:0 4px 4px 0}
-  .b-edit{background:var(--btn-edit)}
-  .b-status{background:var(--btn-save)}
-  .b-del{background:var(--btn-del)}
-  dialog{border:0;border-radius:var(--radius);padding:16px;width:min(560px,94vw);max-height:92vh;overflow:auto;box-shadow:var(--shadow-lg);color:var(--ink);background:var(--card)}
-  dialog::backdrop{background:rgba(10,40,20,.55)}
+  td.act button{min-height:var(--btn-h);padding:6px 12px;font-size:.9rem;margin:0 4px 4px 0}
+  .b-edit{background:var(--amber)}
+  .b-status{background:var(--g700)}
+  .b-del{background:var(--danger)}
+  dialog{border:0;border-radius:var(--radius);padding:14px;width:min(560px,94vw);max-height:90vh;overflow:auto;box-shadow:0 8px 28px rgba(0,0,0,.35);color:var(--ink)}
+  dialog::backdrop{background:rgba(0,0,0,.45)}
   dialog h2{font-size:1.15rem;margin:0 0 10px;color:var(--g900)}
   .dlgbtn{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-  .b-cancel{background:var(--btn-grey)}
-
+  .b-cancel{background:var(--gray)}
   /* ===== เพิ่มใหม่: แท็บ ค้นหา และคิวสี ===== */
   .tabs{display:flex;gap:6px;margin-bottom:12px;border-bottom:3px solid var(--g300)}
-  .tab{background:var(--g100);color:var(--g900);border-radius:12px 12px 0 0;padding:8px 22px;box-shadow:none;font-weight:600}
-  .tab.active{background:var(--g700);color:var(--on-dark)}
-  .plan{margin-top:4px;padding:4px 6px;background:var(--plan-bg);border-left:3px solid var(--plan-bd);font-size:.88em;color:var(--plan-ink);border-radius:6px}
-  .b-clear{background:var(--btn-grey)}
-  #sCount.none{color:var(--danger);font-weight:700}
-
-  @media (prefers-reduced-motion:no-preference){
-    .brand,#addForm,#searchBox,.wrap{animation:rise .45s ease both}
-    @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  }
-  @media (prefers-reduced-motion:reduce){button{transition:none}}
-
-  /* ===== เพิ่มใหม่: จอแคบ (<= 700px) เปลี่ยนตารางเป็นการ์ด ไม่มีการเลื่อนซ้ายขวา ===== */
+  .tab{background:var(--g100);color:var(--g900);border-radius:10px 10px 0 0;padding:8px 22px;font-weight:600}
+  .tab.active{background:var(--g700);color:#fff}
+  .plan{margin-top:4px;padding:4px 6px;background:var(--lime);border-left:4px solid #65a30d;font-size:.88em;color:#365314;border-radius:6px}
+  .plan div{white-space:normal}
+  .b-clear{background:var(--gray)}
+  #sCount.none{color:#b91c1c;font-weight:700}
+  /* ===== เพิ่มใหม่: แสดงเป็นการ์ดเมื่อจอแคบกว่า 700px ===== */
   @media (max-width:700px){
     body{padding:8px}
-    .brand{padding:10px 12px;gap:10px}
-    .brand-name{font-size:1.4rem}
-    h1{font-size:.9rem}
-    .tab{flex:1;padding:8px 6px}
-    .wrap{background:transparent;box-shadow:none;border:0;overflow:visible}
-    table,tbody{display:block;width:100%}
-    thead,colgroup{display:none}
-    tr{display:block;background:var(--card);border:1px solid var(--g200);border-left:5px solid var(--g700);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:12px;padding:6px 12px}
-    td,tr:nth-child(even) td,tbody tr:hover td{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:space-between;align-items:flex-start;background:transparent;border-bottom:1px dashed var(--g200);padding:9px 0;font-size:1rem}
-    td[data-label]::before{content:attr(data-label);flex:0 0 38%;max-width:45%;font-weight:600;color:var(--ink-soft)}
-    td .v{flex:1 1 0;min-width:0;text-align:right}
-    td.num{text-align:right}
-    td[data-label="ชื่อลูกค้า"] .v{font-weight:700;font-size:1.1em;color:var(--g900)}
-    td .plan{flex:1 1 100%}
-    td.act{border-bottom:0;padding-top:10px;gap:8px;justify-content:stretch}
-    td.act button{flex:1 1 30%;margin:0;font-size:1rem}
-    td.empty{display:block;text-align:center;border:0}
-    .dlgbtn button{flex:1}
+    .hero{padding:10px 12px;gap:10px}
+    colgroup,thead{display:none}
+    .wrap{background:transparent;border:0;box-shadow:none;overflow:visible}
+    table,tbody,tr,td{display:block;width:100%}
+    tbody tr{background:var(--card);border:1px solid var(--g200);border-left:5px solid var(--g600);border-radius:var(--radius);box-shadow:var(--shadow);margin:0 0 12px;padding:6px 10px}
+    tbody tr:nth-child(even) td,tbody tr:hover td{background:transparent}
+    td{display:grid;grid-template-columns:36% 1fr;gap:8px;border-bottom:1px dashed var(--g200);padding:8px 2px}
+    td::before{content:attr(data-label);font-weight:700;color:var(--g800)}
+    td.num{text-align:left}
+    td.act{display:flex;flex-wrap:wrap;gap:8px;border-bottom:0}
+    td.act::before{content:none}
+    td.act button{flex:1 1 90px;margin:0}
+    td.empty{display:block;background:var(--card);border-radius:var(--radius)}
+    td.empty::before{content:none}
+    .tab{flex:1}
   }
 </style>
 </head>
 <body>
-<div class="page">
-
-<!-- ===== เพิ่มใหม่: หัวเว็บ โลโก้ + ชื่อแอป ===== -->
-<header class="brand">
-  <img id="logo" class="logo" src="logo.png" alt="">
-  <div class="brand-text">
-    <div class="brand-name">chalong</div>
-    <h1>รายการข้าว (ตาราง chalong)</h1>
+<header class="hero">
+  <img id="logo" src="E0645B73-E286-49D0-8BD1-E842952B2713.jpeg" alt="โลโก้ chalong" onerror="this.style.display='none'">
+  <div class="titles">
+    <h1>chalong</h1>
+    <div class="sub">รายการข้าว • โรงสี</div>
   </div>
 </header>
 
@@ -145,7 +125,11 @@
 <form id="addForm" novalidate>
   <h2>เพิ่มรายการใหม่</h2>
   <div class="grid" id="formGrid"></div>
+  <div class="chips"><span class="chiplabel">ชนิดข้าว:</span><span id="typeChips" class="chips" style="margin:0"></span></div>
+  <div class="chips"><span class="chiplabel">จำนวน (กระสอบ):</span><span id="qtyChips" class="chips" style="margin:0"></span></div>
   <button type="submit" id="saveBtn">บันทึก</button>
+  <datalist id="dlType"></datalist>
+  <datalist id="dlName"></datalist>
 </form>
 
 <div class="bar">
@@ -197,8 +181,6 @@
   </div>
 </div>
 
-</div>
-
 <!-- ===== เพิ่มใหม่: หน้าต่างแก้ไข ===== -->
 <dialog id="editDlg">
   <form id="editForm" novalidate>
@@ -234,17 +216,16 @@ const DAILY_CAP = 80;                // สีได้วันละ (กร�
 const DONE_WORDS = ["สีแล้ว","เสร็จ"];
 const SEARCH_TEXT = ["ชื่อลูกค้า","ชนิดข้าว","สถานะการสี","สถานะการรับ"];
 const DATE_COL = "created_at";
+// ===== เพิ่มใหม่: ตั้งค่าป้อนข้อมูลอัตโนมัติ =====
+const DEFAULT_MILL = "ยังไม่สี";
+const DEFAULT_PICK = "ยังไม่รับ";
+const DEFAULT_TYPES = ["ข้าวหอมมะลิ","ข้าวเหนียว","ข้าวเจ้า"];
+const QTY_CHIPS = [10,20,40,80];
 
 const tbody = document.getElementById("tbody");
 const errorPanel = document.getElementById("errorPanel");
 const statusEl = document.getElementById("status");
 let lastRows = [];
-
-/* ===== เพิ่มใหม่: ซ่อนโลโก้ถ้าโหลดภาพไม่ได้ ===== */
-const logoEl = document.getElementById("logo");
-function hideLogo(){ logoEl.style.display = "none"; }
-logoEl.addEventListener("error", hideLogo);
-if(logoEl.complete && logoEl.naturalWidth === 0) hideLogo();
 
 /* ===== เพิ่มใหม่: คำนวณคิวสี (คำนวณในหน้าเว็บ ไม่บันทึกลงฐานข้อมูล) ===== */
 let planMap = new Map();
@@ -305,16 +286,16 @@ function planNode(r){
   return box;
 }
 function fillCell(td, c, r){
+  td.dataset.label = c;               // ใช้แสดงชื่อหัวข้อในโหมดการ์ด
   const v = r[c];
-  td.dataset.label = c;                       // ใช้เป็นหัวข้อในโหมดการ์ด
-  const s = document.createElement("span");
-  s.className = "v";
-  s.textContent = (v === null || v === undefined) ? "" : String(v);
-  td.appendChild(s);
+  const box = document.createElement("div");
+  box.className = "val";
+  box.textContent = (v === null || v === undefined) ? "" : String(v);
+  td.appendChild(box);
   if(c === "จำนวนข้าว") td.className = "num";
   if(c === "สถานะการสี"){
     const p = planNode(r);
-    if(p) td.appendChild(p);
+    if(p) box.appendChild(p);
   }
 }
 
@@ -383,6 +364,7 @@ async function load(){
     if(!Array.isArray(data)) throw new Error("รูปแบบข้อมูลไม่ถูกต้อง:\n" + text.slice(0,300));
     buildPlan(data);
     render(data);
+    refreshSuggestions(data);
     statusEl.textContent = "ทั้งหมด " + data.length + " รายการ • อัปเดต " + new Date().toLocaleTimeString("th-TH") + planSummary;
   }catch(err){
     render([]);
@@ -404,12 +386,73 @@ COLS.forEach(c=>{
   const i = document.createElement("input");
   i.type = "text"; i.name = c;
   if(c === "จำนวนข้าว"){ i.inputMode = "decimal"; }
+  if(c === "ชนิดข้าว"){ i.setAttribute("list","dlType"); }
+  if(c === "ชื่อลูกค้า"){ i.setAttribute("list","dlName"); }
   const m = document.createElement("div"); m.className = "msg";
   i.addEventListener("input", ()=>{ i.classList.remove("invalid"); m.textContent = ""; });
   d.appendChild(l); d.appendChild(i); d.appendChild(m);
   formGrid.appendChild(d);
   inputs[c] = i; msgs[c] = m;
 });
+
+/* ===== เพิ่มใหม่: ป้อนข้อมูลอัตโนมัติ ===== */
+let dateDirty = false;
+let typesList = DEFAULT_TYPES.slice();
+let lastTypeBy = {};
+function pad(n){ return String(n).padStart(2,"0"); }
+function nowStr(){
+  const d = new Date();
+  return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+}
+function setVal(inp, val){ inp.value = val; inp.dispatchEvent(new Event("input")); }
+function applyDefaults(){
+  inputs["วันที่นำมา"].value = nowStr();
+  inputs["สถานะการสี"].value = DEFAULT_MILL;
+  inputs["สถานะการรับ"].value = DEFAULT_PICK;
+  dateDirty = false;
+}
+inputs["วันที่นำมา"].addEventListener("input", ()=>{ dateDirty = true; });
+inputs["ชื่อลูกค้า"].addEventListener("change", ()=>{
+  const t = lastTypeBy[inputs["ชื่อลูกค้า"].value.trim()];
+  if(t && !inputs["ชนิดข้าว"].value.trim()) setVal(inputs["ชนิดข้าว"], t);
+});
+function buildChips(){
+  const tc = document.getElementById("typeChips");
+  tc.innerHTML = "";
+  typesList.forEach(t=>{
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = t;
+    b.addEventListener("click", ()=> setVal(inputs["ชนิดข้าว"], t));
+    tc.appendChild(b);
+  });
+}
+(function buildQtyChips(){
+  const qc = document.getElementById("qtyChips");
+  QTY_CHIPS.forEach(q=>{
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = String(q);
+    b.addEventListener("click", ()=> setVal(inputs["จำนวนข้าว"], String(q)));
+    qc.appendChild(b);
+  });
+})();
+function refreshSuggestions(rows){
+  const typeCount = {}, names = new Set();
+  lastTypeBy = {};
+  rows.forEach(r=>{
+    const t = r["ชนิดข้าว"], n = r["ชื่อลูกค้า"];
+    if(t){ typeCount[t] = (typeCount[t] || 0) + 1; }
+    if(n){ names.add(n); if(t) lastTypeBy[String(n).trim()] = t; }
+  });
+  const fromData = Object.keys(typeCount).sort((a,b)=> typeCount[b] - typeCount[a]);
+  typesList = Array.from(new Set(fromData.concat(DEFAULT_TYPES))).slice(0,6);
+  const dlType = document.getElementById("dlType"), dlName = document.getElementById("dlName");
+  dlType.innerHTML = ""; dlName.innerHTML = "";
+  typesList.forEach(t=>{ const o = document.createElement("option"); o.value = t; dlType.appendChild(o); });
+  names.forEach(n=>{ const o = document.createElement("option"); o.value = n; dlName.appendChild(o); });
+  buildChips();
+}
+applyDefaults();
+buildChips();
 
 function validate(){
   let ok = true;
@@ -426,6 +469,7 @@ function validate(){
 
 addForm.addEventListener("submit", async e=>{
   e.preventDefault();
+  if(!dateDirty) inputs["วันที่นำมา"].value = nowStr();
   if(!validate()) return;
   const row = {};
   COLS.forEach(c=>{
@@ -453,6 +497,7 @@ addForm.addEventListener("submit", async e=>{
           ? "\n\nคำแนะนำ: ตรวจสอบ RLS policy ให้อนุญาต INSERT สำหรับ role anon" : ""));
     }
     addForm.reset();
+    applyDefaults();
     await load();
   }catch(err){
     showError("บันทึกไม่สำเร็จ", err.message || String(err));
